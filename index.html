@@ -3,60 +3,57 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GBS Blueprint360 — Target Sourcing Model</title>
+<title>GBS Blueprint360</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=Open+Sans:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
 body{font-family:'DM Sans',system-ui,sans-serif;background:#eef3ee;color:#1a2e1a;min-height:100vh;font-size:14px;line-height:1.5;}
 .hdr{position:sticky;top:0;z-index:200;background:#1b5e20;height:54px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;box-shadow:0 2px 8px rgba(0,0,0,0.18);}
-.hdr-brand{display:flex;align-items:center;gap:12px;}
+.hdr-brand{display:flex;align-items:center;gap:14px;}
 .hdr-logo-box{background:#fff;border-radius:5px;padding:4px 10px;display:flex;align-items:center;flex-shrink:0;}
+.hdr-deloitte{color:#1a1a1a;font-size:15px;font-weight:500;letter-spacing:-0.01em;line-height:1;}
+.hdr-dot{color:#86bc25;font-size:18px;line-height:1;}
 .hdr-logo{color:#fff;font-size:14px;font-weight:500;letter-spacing:-0.01em;}
 .hdr-pipe{color:rgba(255,255,255,0.4);font-size:13px;}
 .hdr-module{color:rgba(255,255,255,0.65);font-size:12px;}
-.hdr-deloitte{color:#1a1a1a;font-size:15px;font-weight:500;letter-spacing:-0.01em;line-height:1;}
-.hdr-dot{color:#86bc25;font-size:18px;line-height:1;}
-.hdr-divider{width:1px;height:18px;background:rgba(255,255,255,0.25);margin:0 2px;display:inline-block;vertical-align:middle;}
 .toggle{display:flex;gap:2px;background:rgba(0,0,0,0.22);border-radius:7px;padding:3px;}
-.toggle button{background:none;border:none;color:rgba(255,255,255,0.6);padding:5px 16px;border-radius:5px;font-size:12px;font-family:inherit;cursor:pointer;transition:all 0.15s;font-weight:500;}
+.toggle button{background:none;border:none;color:rgba(255,255,255,0.6);padding:5px 16px;border-radius:5px;font-size:12px;font-family:inherit;cursor:pointer;font-weight:500;}
 .toggle button.on{background:#fff;color:#1b5e20;}
-.page{max-width:820px;margin:0 auto;padding:32px 18px 80px;}
+.mod-nav{background:#174d1c;display:flex;padding:0 24px;border-bottom:0.5px solid rgba(255,255,255,0.1);}
+.mod-tab{color:rgba(255,255,255,0.55);padding:10px 18px;font-size:12px;font-weight:500;cursor:pointer;border:none;background:none;font-family:inherit;border-bottom:2px solid transparent;transition:all 0.15s;}
+.mod-tab.on{color:#fff;border-bottom-color:#86bc25;}
+.page{max-width:820px;margin:0 auto;padding:28px 18px 80px;}
 .card{background:#fff;border-radius:14px;border:0.5px solid #d4e4d4;padding:24px;margin-bottom:16px;}
 .btn{font-family:inherit;border:none;border-radius:8px;font-size:13px;font-weight:500;cursor:pointer;padding:10px 26px;transition:all 0.15s;}
-.btn-g{background:#1b5e20;color:#fff;}
-.btn-g:hover{background:#2e7d32;}
-.btn-g:disabled{background:#b0ccb0;cursor:not-allowed;}
-.btn-out{background:none;border:0.5px solid #c0d8c0;color:#2e5c2e;}
-.btn-out:hover{background:#f0f7ee;}
-.btn-del{background:none;border:0.5px solid #ddb0b0;color:#8b3a3a;font-size:11px;padding:7px 14px;}
-.btn-del:hover{background:#fff5f5;}
+.btn-g{background:#1b5e20;color:#fff;}.btn-g:hover{background:#2e7d32;}.btn-g:disabled{background:#b0ccb0;cursor:not-allowed;}
+.btn-out{background:none;border:0.5px solid #c0d8c0;color:#2e5c2e;}.btn-out:hover{background:#f0f7ee;}
+.btn-del{background:none;border:0.5px solid #ddb0b0;color:#8b3a3a;font-size:11px;padding:7px 14px;}.btn-del:hover{background:#fff5f5;}
 .hero{background:linear-gradient(145deg,#1b5e20 60%,#2e7d32);border-radius:16px;padding:32px;margin-bottom:20px;}
-.hero h2{color:#fff;font-size:21px;font-weight:600;margin-bottom:8px;letter-spacing:-0.02em;}
+.hero h2{color:#fff;font-size:20px;font-weight:600;margin-bottom:8px;letter-spacing:-0.02em;}
 .hero p{color:rgba(255,255,255,0.78);font-size:13px;line-height:1.75;}
 .hero-date{color:rgba(255,255,255,0.45);font-size:11px;margin-top:14px;}
 .cat-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px;}
 .chip{background:rgba(255,255,255,0.13);color:rgba(255,255,255,0.82);border:0.5px solid rgba(255,255,255,0.2);border-radius:20px;padding:4px 12px;font-size:11px;}
 .f-label{font-size:12px;font-weight:500;color:#2e5c2e;margin-bottom:6px;display:block;}
-.f-input{width:100%;padding:10px 14px;border:0.5px solid #c0d8c0;border-radius:9px;font-size:13px;font-family:inherit;color:#1a2e1a;background:#fafff9;outline:none;transition:border-color 0.15s;}
+.f-input{width:100%;padding:10px 14px;border:0.5px solid #c0d8c0;border-radius:9px;font-size:13px;font-family:inherit;color:#1a2e1a;background:#fafff9;outline:none;}
 .f-input:focus{border-color:#2e7d32;box-shadow:0 0 0 3px rgba(46,125,50,0.08);}
+.f-select{padding:9px 12px;border:0.5px solid #c0d8c0;border-radius:8px;font-family:inherit;font-size:13px;color:#1a2e1a;background:#fafff9;outline:none;}
+.f-select:focus{border-color:#2e7d32;} .f-select:disabled{background:#f0f0f0;color:#aaa;cursor:not-allowed;}
 .prog-wrap{margin-bottom:24px;}
 .prog-info{display:flex;justify-content:space-between;font-size:11px;color:#82a082;margin-bottom:7px;gap:8px;}
 .prog-track{background:#dceadc;border-radius:3px;height:3px;}
 .prog-fill{background:#1b5e20;border-radius:3px;height:3px;transition:width 0.35s ease;}
 .cat-hdr{display:flex;align-items:center;justify-content:space-between;background:#f2f8f0;border-radius:8px;padding:11px 16px;margin-bottom:16px;}
-.cat-hdr-name{font-size:13px;font-weight:600;color:#1b5e20;}
-.cat-hdr-n{font-size:11px;color:#558b2f;}
-.param{padding:18px 0;border-bottom:0.5px solid #eaf3ea;}
-.param:last-child{border-bottom:none;padding-bottom:0;}
+.cat-hdr-name{font-size:13px;font-weight:600;color:#1b5e20;} .cat-hdr-n{font-size:11px;color:#558b2f;}
+.param{padding:18px 0;border-bottom:0.5px solid #eaf3ea;} .param:last-child{border-bottom:none;padding-bottom:0;}
 .param-name{font-size:12px;font-weight:600;color:#1a2e1a;margin-bottom:3px;}
 .param-q{font-size:12px;color:#4a6741;line-height:1.65;margin-bottom:13px;font-style:italic;}
 .scale-btns{display:flex;gap:5px;}
 .sc{flex:1;padding:9px 4px;border:0.5px solid #c0d8c0;border-radius:7px;background:#f9fef9;color:#558b2f;font-size:12px;font-weight:500;cursor:pointer;text-align:center;font-family:inherit;transition:all 0.12s;}
-.sc:hover{border-color:#2e7d32;background:#eef8ee;}
-.sc.on{background:#1b5e20;border-color:#1b5e20;color:#fff;}
+.sc:hover{border-color:#2e7d32;background:#eef8ee;} .sc.on{background:#1b5e20;border-color:#1b5e20;color:#fff;}
 .scale-lbls{display:flex;gap:5px;margin-top:5px;}
 .scale-lbl{flex:1;font-size:8.5px;color:#9ab89a;text-align:center;line-height:1.35;}
 .sticky-submit{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:0.5px solid #d4e4d4;padding:12px 18px;z-index:100;}
@@ -74,60 +71,65 @@ body{font-family:'DM Sans',system-ui,sans-serif;background:#eef3ee;color:#1a2e1a
 .voter-chip{display:inline-flex;align-items:center;gap:5px;background:#f2f8f0;border:0.5px solid #c5d9be;border-radius:16px;padding:4px 11px;font-size:11px;color:#2e5c2e;}
 .vdot{width:5px;height:5px;border-radius:50%;background:#2e7d32;}
 .tabs{display:flex;gap:2px;background:#ddeadd;border-radius:9px;padding:3px;margin-bottom:22px;}
-.tab{flex:1;background:none;border:none;font-family:inherit;padding:9px 12px;border-radius:7px;font-size:12px;color:#4a6741;cursor:pointer;font-weight:500;transition:all 0.15s;}
+.tab{flex:1;background:none;border:none;font-family:inherit;padding:9px 12px;border-radius:7px;font-size:12px;color:#4a6741;cursor:pointer;font-weight:500;}
 .tab.on{background:#fff;color:#1b5e20;}
 .r-banner{background:linear-gradient(140deg,#1b5e20 55%,#2e7d32);border-radius:14px;padding:20px 24px;margin-bottom:18px;}
 .r-banner .main{color:#fff;font-size:15px;font-weight:500;line-height:1.55;margin:0;}
 .r-banner .sub{color:rgba(255,255,255,0.72);font-size:12px;margin:7px 0 0;}
-.w-row{display:flex;gap:10px;margin-bottom:18px;}
-.w-card{flex:1;border-radius:11px;padding:15px 17px;min-width:0;}
-.w-main{background:#EAF3DE;border:0.5px solid #97C459;}
-.w-2nd{background:#f5f7f5;border:0.5px solid #d0dbd0;}
+.w-row{display:flex;gap:10px;margin-bottom:18px;flex-wrap:wrap;}
+.w-card{flex:1;border-radius:11px;padding:15px 17px;min-width:110px;}
+.w-main{background:#EAF3DE;border:0.5px solid #97C459;} .w-2nd,.w-3rd{background:#f5f7f5;border:0.5px solid #d0dbd0;}
 .wlbl{font-size:9px;text-transform:uppercase;letter-spacing:0.07em;margin:0 0 5px;}
-.w-main .wlbl{color:#3B6D11;}
-.w-2nd .wlbl{color:#7a9a7a;}
-.wname{font-size:15px;font-weight:600;margin:0 0 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.w-main .wname{color:#1b5e20;}
-.w-2nd .wname{color:#1a2e1a;}
-.wscore{font-size:12px;margin:0;}
-.w-main .wscore{color:#3B6D11;}
-.w-2nd .wscore{color:#4a6741;}
+.w-main .wlbl{color:#3B6D11;} .w-2nd .wlbl,.w-3rd .wlbl{color:#7a9a7a;}
+.wname{font-size:14px;font-weight:600;margin:0 0 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.w-main .wname{color:#1b5e20;} .w-2nd .wname,.w-3rd .wname{color:#1a2e1a;}
+.wscore{font-size:12px;margin:0;} .w-main .wscore{color:#3B6D11;} .w-2nd .wscore,.w-3rd .wscore{color:#4a6741;}
 .legend{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px;}
 .leg{display:flex;align-items:center;gap:5px;font-size:11px;color:#4a6741;}
 .ldot{width:10px;height:10px;border-radius:2px;flex-shrink:0;}
 .tbl-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;}
 .stbl{border-collapse:collapse;font-size:11px;min-width:420px;width:100%;}
-.stbl th{padding:6px 8px;color:#558b2f;font-weight:500;font-size:10px;border-bottom:0.5px solid #d0dbd0;text-align:center;white-space:nowrap;}
-.stbl th.nc{text-align:left;min-width:120px;}
-.stbl td{padding:6px 8px;text-align:center;border-bottom:0.5px solid #eaf3ea;}
+.stbl th{padding:6px 5px;color:#558b2f;font-weight:500;font-size:10px;border-bottom:0.5px solid #d0dbd0;text-align:center;white-space:nowrap;}
+.stbl th.nc{text-align:left;min-width:80px;}
+.stbl th.cat-th{background:#f2f8f0;color:#1b5e20;font-weight:600;font-size:10px;border-bottom:0.5px solid #c5d9be;border-top:0.5px solid #d0dbd0;}
+.stbl td{padding:6px 5px;text-align:center;border-bottom:0.5px solid #eaf3ea;}
 .stbl td.nc{text-align:left;font-weight:500;color:#1a2e1a;white-space:nowrap;}
-.stbl .csep th{background:#f2f8f0;font-size:10px;font-weight:600;color:#1b5e20;letter-spacing:0.03em;padding:8px 8px;border-top:0.5px solid #d0dbd0;text-align:left;}
+.stbl .csep th{background:#f2f8f0;font-size:10px;font-weight:600;color:#1b5e20;padding:7px 5px;border-top:0.5px solid #d0dbd0;text-align:left;}
 .bdg{border-radius:3px;padding:2px 7px;font-size:10px;font-weight:500;display:inline-block;}
-.b1{background:#f0f2f0;color:#707870;}
-.b2{background:#dde8d8;color:#4a6741;}
-.b3{background:#c5d9be;color:#3a5c35;}
-.b4{background:#8ab87f;color:#1e4018;}
-.b5{background:#4a8a3e;color:#fff;}
-.empty{text-align:center;padding:52px 20px;}
-.empty-icon{font-size:32px;opacity:0.25;margin-bottom:14px;}
-.empty p{font-size:13px;color:#7a9a7a;}
-.card-lbl{font-size:12px;font-weight:500;color:#4a6741;margin:0 0 13px;}
+.b1{background:#f0f2f0;color:#707870;}.b2{background:#dde8d8;color:#4a6741;}.b3{background:#c5d9be;color:#3a5c35;}
+.b4{background:#8ab87f;color:#1e4018;}.b5{background:#4a8a3e;color:#fff;}
+.empty{text-align:center;padding:52px 20px;} .empty-icon{font-size:32px;opacity:0.25;margin-bottom:14px;}
+.empty p{font-size:13px;color:#7a9a7a;} .card-lbl{font-size:12px;font-weight:500;color:#4a6741;margin:0 0 13px;}
 .hint{font-size:10px;color:#9ab89a;margin-top:8px;}
-
-/* ── POV CONFIG ───────────────────────────────────── */
-.config-info{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:16px;flex-wrap:wrap;}
-.config-info p{font-size:12px;color:#4a6741;line-height:1.6;max-width:540px;}
-.pov-notice{display:inline-flex;align-items:center;gap:6px;background:#fff8e8;border:0.5px solid #e8c870;border-radius:7px;padding:8px 12px;font-size:11px;color:#7a5a10;margin-bottom:16px;width:100%;}
-.pov-select{width:52px;padding:4px 2px;border:0.5px solid #c0d8c0;border-radius:6px;font-family:inherit;font-size:12px;font-weight:600;color:#1b5e20;background:#f5faf5;cursor:pointer;text-align:center;appearance:none;-webkit-appearance:none;text-align-last:center;}
-.pov-select:focus{outline:none;border-color:#2e7d32;box-shadow:0 0 0 2px rgba(46,125,50,0.1);}
-.pov-select.v1{background:#f0f2f0;color:#707870;border-color:#c8cac8;}
-.pov-select.v2{background:#dde8d8;color:#4a6741;border-color:#b8ccb8;}
-.pov-select.v3{background:#c5d9be;color:#3a5c35;border-color:#a0c09a;}
-.pov-select.v4{background:#8ab87f;color:#1e4018;border-color:#70a068;}
-.pov-select.v5{background:#4a8a3e;color:#fff;border-color:#3a7030;}
-.pov-changed{background:#fff8e8 !important;border-color:#e8c870 !important;color:#7a5a10 !important;}
-.stbl td.pov-cell{text-align:center;padding:5px 6px;}
-.param-q-small{font-size:10px;color:#7a9a7a;font-style:italic;margin-top:2px;line-height:1.4;display:block;}
+.filter-section{margin-bottom:22px;padding-bottom:22px;border-bottom:0.5px solid #eaf3ea;}
+.filter-section:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0;}
+.filter-label{font-size:13px;font-weight:600;color:#1b5e20;margin-bottom:4px;}
+.filter-desc{font-size:12px;color:#4a6741;margin-bottom:12px;line-height:1.55;}
+.filter-row{display:flex;gap:10px;flex-wrap:wrap;}
+.chk-grid{display:flex;flex-wrap:wrap;gap:8px;}
+.chk-item{display:flex;align-items:center;gap:6px;background:#f5faf5;border:0.5px solid #c5d9be;border-radius:8px;padding:7px 12px;cursor:pointer;font-size:12px;color:#2e5c2e;user-select:none;}
+.chk-item:hover{background:#eef8ee;border-color:#2e7d32;}
+.chk-item input[type=checkbox]{accent-color:#1b5e20;width:14px;height:14px;cursor:pointer;}
+.cc-box{border-radius:8px;padding:12px 16px;margin-top:16px;font-size:12px;display:flex;align-items:center;gap:10px;background:#f2f8f0;color:#2e5c2e;}
+.cc-box.warn{background:#fff8e8;color:#7a5a10;} .cc-box.danger{background:#fff0f0;color:#8b3a3a;}
+.cc-num{font-size:22px;font-weight:600;color:#1b5e20;}
+.cc-box.warn .cc-num{color:#7a5a10;} .cc-box.danger .cc-num{color:#8b3a3a;}
+.fmatrix{border-collapse:collapse;font-size:11px;min-width:500px;width:100%;}
+.fmatrix th{padding:6px 4px;font-size:10px;font-weight:500;color:#558b2f;border-bottom:0.5px solid #d0dbd0;text-align:center;white-space:nowrap;}
+.fmatrix th.nc{text-align:left;min-width:80px;}
+.fmatrix td{padding:6px 4px;text-align:center;border-bottom:0.5px solid #eaf3ea;}
+.fmatrix td.nc{text-align:left;font-weight:500;white-space:nowrap;font-size:11px;}
+.etag{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:4px;font-size:9px;font-weight:700;}
+.etag-T{background:#fff8e8;color:#7a5a10;} .etag-C{background:#fff0f0;color:#8b3a3a;} .etag-L{background:#f0f0ff;color:#4a4a8b;}
+.ok-tag{color:#2e7d32;font-size:14px;}
+.pov-select{width:52px;padding:4px 2px;border:0.5px solid #c0d8c0;border-radius:6px;font-family:inherit;font-size:12px;font-weight:600;color:#1b5e20;background:#f5faf5;cursor:pointer;text-align-last:center;-webkit-appearance:none;appearance:none;}
+.pov-select.v1{background:#f0f2f0;color:#707870;border-color:#c8cac8;}.pov-select.v2{background:#dde8d8;color:#4a6741;border-color:#b8ccb8;}
+.pov-select.v3{background:#c5d9be;color:#3a5c35;border-color:#a0c09a;}.pov-select.v4{background:#8ab87f;color:#1e4018;border-color:#70a068;}
+.pov-select.v5{background:#4a8a3e;color:#fff;border-color:#3a7030;} .pov-changed{background:#fff8e8!important;border-color:#e8c870!important;color:#7a5a10!important;}
+.pq-small{font-size:10px;color:#7a9a7a;font-style:italic;margin-top:2px;display:block;line-height:1.4;max-width:200px;white-space:normal;}
+.sec-hdr{font-size:13px;font-weight:600;color:#1b5e20;margin:0 0 14px;padding-top:8px;}
+.sec-div{border:none;border-top:0.5px solid #d4e4d4;margin:24px 0;}
+.pov-notice{background:#fff8e8;border:0.5px solid #e8c870;border-radius:7px;padding:8px 12px;font-size:11px;color:#7a5a10;margin-bottom:16px;}
 </style>
 </head>
 <body>
@@ -138,621 +140,757 @@ body{font-family:'DM Sans',system-ui,sans-serif;background:#eef3ee;color:#1a2e1a
       <span class="hdr-deloitte">Deloitte<span class="hdr-dot">.</span></span>
     </div>
     <span class="hdr-logo">GBS Blueprint360</span>
-    <span class="hdr-pipe">|</span>
-    <span class="hdr-module">Target Sourcing Model</span>
   </div>
   <div class="toggle">
     <button id="btnParticipant" class="on" onclick="switchView('participant')">Participant</button>
     <button id="btnFacilitator" onclick="switchView('facilitator')">Facilitator</button>
   </div>
 </header>
-
+<nav class="mod-nav">
+  <button class="mod-tab on" id="modSourcing" onclick="switchModule('sourcing')">Target Sourcing Model</button>
+  <button class="mod-tab" id="modLocation" onclick="switchModule('location')">Target Location</button>
+</nav>
 <div id="app"></div>
-
 <script>
-// ══════════════════════════════════════════════════════
-// FRAMEWORK DATA
-// ══════════════════════════════════════════════════════
-const FRAMEWORK = [
-  { id:'ownership', name:'Ownership & Control', params:[
-    { id:'data_control',  name:'Data Control',       q:'We need full visibility and control over how our data is stored, accessed, and secured.',                                                                                                                     pov:{bpo:2,captive:5,deloitte:4,bott:3} },
-    { id:'reg_control',   name:'Regulatory Control', q:'We operate in a heavily regulated environment and need direct ownership / control.',                                                                                                                          pov:{bpo:1,captive:5,deloitte:5,bott:2} },
-    { id:'process_ip',    name:'Process IP',          q:"Our processes and operations are unique and a source of competitive advantage — we can't afford to hand them to third parties.",                                                                             pov:{bpo:1,captive:5,deloitte:4,bott:2} }
+
+const SF = [
+  {id:'ownership',name:'Ownership & Control',params:[
+    {id:'data_control',name:'Data Control',q:'We need full visibility and control over how our data is stored, accessed, and secured.',pov:{bpo:2,captive:5,deloitte:4,bott:3}},
+    {id:'reg_control',name:'Regulatory Control',q:'We operate in a heavily regulated environment and need direct ownership / control.',pov:{bpo:1,captive:5,deloitte:5,bott:2}},
+    {id:'process_ip',name:'Process IP',q:"Our processes and operations are unique and a source of competitive advantage — we can't afford to hand them to third parties.",pov:{bpo:1,captive:5,deloitte:4,bott:2}}
   ]},
-  { id:'financial', name:'Financial Considerations', params:[
-    { id:'setup_cost',    name:'Setup Cost',          q:'We want to enable this with the lowest upfront cost (incl. Capex & other setup related expenditures) with long term economics not being a priority.',                                                         pov:{bpo:5,captive:3,deloitte:2,bott:2} },
-    { id:'cost_pred',     name:'Cost Predictability', q:'We need cost certainty and predictability over time — variable or unpredictable cost structures create internal challenges for us.',                                                                          pov:{bpo:5,captive:2,deloitte:2,bott:3} }
+  {id:'financial',name:'Financial Considerations',params:[
+    {id:'setup_cost',name:'Setup Cost',q:'We want to enable this with the lowest upfront cost (incl. Capex & other setup related expenditures) with long term economics not being a priority.',pov:{bpo:5,captive:3,deloitte:2,bott:2}},
+    {id:'cost_pred',name:'Cost Predictability',q:'We need cost certainty and predictability over time — variable or unpredictable cost structures create internal challenges for us.',pov:{bpo:5,captive:2,deloitte:2,bott:3}}
   ]},
-  { id:'risk', name:'Risk & Resilience', params:[
-    { id:'exec_risk',     name:'Execution Risk',      q:"We don't have the internal capability or bandwidth to manage such a complex engagement — the risk of failure is too high and we want a partner to absorb this risk of setting up and ramping the operations.", pov:{bpo:5,captive:1,deloitte:5,bott:5} },
-    { id:'geo_risk',      name:'Geopolitical Risk',   q:'We are concerned about geopolitical risks in offshore locations and want built-in mitigation measures.',                                                                                                     pov:{bpo:5,captive:2,deloitte:4,bott:4} }
+  {id:'risk',name:'Risk & Resilience',params:[
+    {id:'exec_risk',name:'Execution Risk',q:"We don't have the internal capability or bandwidth to manage such a complex engagement — the risk of failure is too high and we want a partner to absorb this risk.",pov:{bpo:5,captive:1,deloitte:5,bott:5}},
+    {id:'geo_risk',name:'Geopolitical Risk',q:'We are concerned about geopolitical risks in offshore locations and want built-in mitigation measures.',pov:{bpo:5,captive:2,deloitte:4,bott:4}}
   ]},
-  { id:'talent', name:'Talent & Culture', params:[
-    { id:'culture',       name:'Culture Alignment',   q:'We want the offshore team to feel like a true extension of our company — same culture, values, and brand identity.',                                                                                         pov:{bpo:1,captive:5,deloitte:5,bott:5} },
-    { id:'talent_access', name:'Talent Access',       q:'We need access to niche or high-demand skills that are hard to hire independently in our target location.',                                                                                                  pov:{bpo:5,captive:2,deloitte:4,bott:5} },
-    { id:'talent_dev',    name:'Talent Development',  q:'We want to invest in building deep institutional knowledge and career paths which would aid us in the long run.',                                                                                            pov:{bpo:1,captive:5,deloitte:5,bott:4} }
+  {id:'talent',name:'Talent & Culture',params:[
+    {id:'culture',name:'Culture Alignment',q:'We want the offshore team to feel like a true extension of our company — same culture, values, and brand identity.',pov:{bpo:1,captive:5,deloitte:5,bott:5}},
+    {id:'talent_access',name:'Talent Access',q:'We need access to niche or high-demand skills that are hard to hire independently in our target location.',pov:{bpo:5,captive:2,deloitte:4,bott:5}},
+    {id:'talent_dev',name:'Talent Development',q:'We want to invest in building deep institutional knowledge and career paths which would aid us in the long run.',pov:{bpo:1,captive:5,deloitte:5,bott:4}}
   ]},
-  { id:'speed', name:'Speed & Scalability', params:[
-    { id:'speed_launch',  name:'Speed to Launch',     q:'We need this operation up and running quickly — time-to-value is more important.',                                                                                                                           pov:{bpo:5,captive:1,deloitte:3,bott:5} },
-    { id:'flexibility',   name:'Flexibility',         q:'Our volumes / operations are not constant — we need to scale headcount up or down rapidly.',                                                                                                                pov:{bpo:5,captive:2,deloitte:2,bott:4} }
+  {id:'speed',name:'Speed & Scalability',params:[
+    {id:'speed_launch',name:'Speed to Launch',q:'We need this operation up and running quickly — time-to-value is more important.',pov:{bpo:5,captive:1,deloitte:3,bott:5}},
+    {id:'flexibility',name:'Flexibility',q:'Our volumes / operations are not constant — we need to scale headcount up or down rapidly.',pov:{bpo:5,captive:2,deloitte:2,bott:4}}
   ]},
-  { id:'strategic', name:'Strategic Fit', params:[
-    { id:'strategic_imp', name:'Strategic Importance',  q:'This capability is core to our competitive strategy — our long-term goal is to fully own and operate this ourselves.',                                                                                    pov:{bpo:1,captive:5,deloitte:5,bott:5} },
-    { id:'exit_options',  name:'Exit Options',           q:'We would want to preserve the option to change our delivery model in the future without major disruption or cost.',                                                                                      pov:{bpo:5,captive:1,deloitte:1,bott:3} },
-    { id:'transformation',name:'Transformation',         q:'We expect this endeavor to be a driver of innovation and continuous improvement — not just a cost play.',                                                                                               pov:{bpo:4,captive:2,deloitte:3,bott:5} },
-    { id:'geo_exp',       name:'Geographic Expansion',  q:'We anticipate needing to expand into additional locations or countries within 3–5 years and need a model that supports that easily.',                                                                    pov:{bpo:5,captive:1,deloitte:3,bott:5} }
+  {id:'strategic',name:'Strategic Fit',params:[
+    {id:'strategic_imp',name:'Strategic Importance',q:'This capability is core to our competitive strategy — our long-term goal is to fully own and operate this ourselves.',pov:{bpo:1,captive:5,deloitte:5,bott:5}},
+    {id:'exit_options',name:'Exit Options',q:'We would want to preserve the option to change our delivery model in the future without major disruption or cost.',pov:{bpo:5,captive:1,deloitte:1,bott:3}},
+    {id:'transformation',name:'Transformation',q:'We expect this endeavor to be a driver of innovation and continuous improvement — not just a cost play.',pov:{bpo:4,captive:2,deloitte:3,bott:5}},
+    {id:'geo_exp',name:'Geographic Expansion',q:'We anticipate needing to expand into additional locations or countries within 3–5 years and need a model that supports that easily.',pov:{bpo:5,captive:1,deloitte:3,bott:5}}
   ]}
 ];
-
-const ALL_PARAMS = FRAMEWORK.flatMap(c => c.params);
-
-const MODELS = [
-  { id:'bpo',      name:'BPO',                        shortName:'BPO',              color:'#558b2f' },
-  { id:'captive',  name:'Self Owned Captive',          shortName:'Self Owned',       color:'#78909c' },
-  { id:'deloitte', name:'Deloitte Partnered Captive',  shortName:'Deloitte Captive', color:'#00695c' },
-  { id:'bott',     name:'BOTT',                        shortName:'BOTT',             color:'#1b5e20' }
+const SA_PARAMS = SF.flatMap(c=>c.params);
+const SOURCING_MODELS = [
+  {id:'bpo',name:'BPO',shortName:'BPO',color:'#558b2f'},
+  {id:'captive',name:'Self Owned Captive',shortName:'Self Owned',color:'#78909c'},
+  {id:'deloitte',name:'Deloitte Partnered Captive',shortName:'Deloitte Captive',color:'#00695c'},
+  {id:'bott',name:'BOTT',shortName:'BOTT',color:'#1b5e20'}
 ];
-
 const SCALE_LABELS = ['Strongly Disagree','Disagree','Neutral','Agree','Strongly Agree'];
+const S_CAT_LABELS = [['Ownership','& Control'],['Financial','Considerations'],['Risk &','Resilience'],['Talent &','Culture'],['Speed &','Scalability'],['Strategic','Fit']];
+const S_MDL_LABELS = {bpo:['BPO'],captive:['Self','Owned'],deloitte:['Deloitte','Captive'],bott:['BOTT']};
 
-const CAT_CHART_LABELS = [
-  ['Ownership','& Control'],['Financial','Considerations'],
-  ['Risk &','Resilience'],['Talent &','Culture'],
-  ['Speed &','Scalability'],['Strategic','Fit']
+const COUNTRIES = [
+  {id:'china',name:'China',flag:'CN'},
+  {id:'costa_rica',name:'Costa Rica',flag:'CR'},
+  {id:'czech_republic',name:'Czech Republic',flag:'CZ'},
+  {id:'hungary',name:'Hungary',flag:'HU'},
+  {id:'india',name:'India',flag:'IN'},
+  {id:'malaysia',name:'Malaysia',flag:'MY'},
+  {id:'mexico',name:'Mexico',flag:'MX'},
+  {id:'philippines',name:'Philippines',flag:'PH'},
+  {id:'poland',name:'Poland',flag:'PL'},
+  {id:'romania',name:'Romania',flag:'RO'},
+  {id:'spain',name:'Spain',flag:'ES'},
+  {id:'usa',name:'United States',flag:'US'}
 ];
+const LC = [
+  {id:'cost',name:'Cost',params:[
+    {id:'labour_cost',name:'Labour Cost',q:'We need to minimise total workforce cost — competitive labour rates are a primary driver of our location decision.'},
+    {id:'infra_cost',name:'Infrastructure Cost',q:'Keeping real estate, setup and operational overhead costs low is important to our business case.'}
+  ]},
+  {id:'talent',name:'Talent',params:[
+    {id:'labour_quality',name:'Labour Quality & Availability',q:'We need access to a deep, skilled talent pool with the technical and professional capabilities our GBS requires.'},
+    {id:'language',name:'Language Capability (English)',q:'Our GBS location needs a workforce with strong English proficiency to support our operations effectively.'}
+  ]},
+  {id:'biz_env',name:'Business Environment',params:[
+    {id:'biz_climate',name:'Business Climate',q:'A stable, business-friendly regulatory and operational environment is important for setting up and running our GBS.'},
+    {id:'ecosystem',name:'Ecosystem Maturity',q:'We want to locate in an established GBS hub with a mature vendor ecosystem, professional services support and proven infrastructure.'}
+  ]},
+  {id:'risk',name:'Risk',params:[
+    {id:'pol_stability',name:'Political Stability',q:'We need confidence that the political environment will remain stable and predictable over our GBS investment horizon.'},
+    {id:'geo_risk',name:'Geopolitical Risk',q:'Exposure to geopolitical tensions, trade conflicts or regional instability is a concern for us.'}
+  ]}
+];
+const L_PARAMS = LC.flatMap(c=>c.params);
+const L_CAT_LABELS = [['Cost'],['Talent'],['Business','Environment'],['Risk']];
+const LOC_DEFAULT_POV = {
+  china:          {labour_cost:4,infra_cost:3,labour_quality:5,language:2,biz_climate:2,ecosystem:4,pol_stability:3,geo_risk:2},
+  costa_rica:     {labour_cost:3,infra_cost:3,labour_quality:3,language:4,biz_climate:4,ecosystem:3,pol_stability:5,geo_risk:4},
+  czech_republic: {labour_cost:2,infra_cost:2,labour_quality:4,language:4,biz_climate:4,ecosystem:4,pol_stability:5,geo_risk:4},
+  hungary:        {labour_cost:3,infra_cost:3,labour_quality:4,language:3,biz_climate:3,ecosystem:3,pol_stability:3,geo_risk:3},
+  india:          {labour_cost:5,infra_cost:4,labour_quality:5,language:5,biz_climate:3,ecosystem:5,pol_stability:3,geo_risk:3},
+  malaysia:       {labour_cost:4,infra_cost:3,labour_quality:4,language:4,biz_climate:4,ecosystem:4,pol_stability:4,geo_risk:3},
+  mexico:         {labour_cost:3,infra_cost:3,labour_quality:3,language:4,biz_climate:3,ecosystem:3,pol_stability:3,geo_risk:3},
+  philippines:    {labour_cost:5,infra_cost:3,labour_quality:4,language:5,biz_climate:3,ecosystem:5,pol_stability:3,geo_risk:2},
+  poland:         {labour_cost:2,infra_cost:2,labour_quality:5,language:5,biz_climate:4,ecosystem:5,pol_stability:4,geo_risk:3},
+  romania:        {labour_cost:3,infra_cost:3,labour_quality:4,language:4,biz_climate:3,ecosystem:3,pol_stability:3,geo_risk:3},
+  spain:          {labour_cost:2,infra_cost:2,labour_quality:3,language:4,biz_climate:4,ecosystem:3,pol_stability:4,geo_risk:5},
+  usa:            {labour_cost:1,infra_cost:1,labour_quality:5,language:5,biz_climate:5,ecosystem:5,pol_stability:4,geo_risk:5}
+};
+const TZ_SURVIVORS = {
+  americas:{
+    // CET countries (Spain,Czech,Hungary,Poland) have ~3hr standard overlap with EST, ~4hr with flexibility
+    2:['costa_rica','mexico','usa','spain','czech_republic','hungary','poland','romania','india'],
+    4:['costa_rica','mexico','usa','spain','czech_republic','hungary','poland','romania'],
+    6:['costa_rica','mexico','usa'],
+    8:['costa_rica','mexico','usa']
+  },
+  emea:{
+    // USA has ~3hr overlap with CET; Mexico/CostaRica ~2hr; India ~4.5hr
+    2:['czech_republic','hungary','poland','romania','spain','india','malaysia','philippines','china','costa_rica','mexico','usa'],
+    4:['czech_republic','hungary','poland','romania','spain','india'],
+    6:['czech_republic','hungary','poland','romania','spain'],
+    8:['czech_republic','hungary','poland','romania','spain']
+  },
+  apac:{
+    // India has ~6.5hr overlap with SGT; Romania ~3hr; CET countries ~2hr
+    2:['china','malaysia','philippines','india','romania','czech_republic','hungary','poland','spain'],
+    4:['china','malaysia','philippines','india'],
+    6:['china','malaysia','philippines','india'],
+    8:['china','malaysia','philippines']
+  },
+  global:'all'
+};
+const COMP_REGIONS = {
+  china:['china'],apac_ex_china:['india','malaysia','philippines'],
+  eu:['czech_republic','hungary','poland','romania','spain'],
+  us:['usa'],uk:[],latam:['costa_rica','mexico'],middle_east:[],none:[]
+};
+const LANG_ELIM = {
+  french:['china','czech_republic','hungary','india','malaysia','philippines','poland','romania','usa'],
+  german:['china','costa_rica','india','malaysia','mexico','philippines','usa'],
+  spanish:['china','czech_republic','hungary','india','malaysia','philippines','poland','romania'],
+  mandarin:['costa_rica','czech_republic','hungary','india','mexico','poland','romania','spain','usa'],
+  japanese:['costa_rica','czech_republic','hungary','mexico','poland','romania','spain','usa'],
+  none:[]
+};
+const COMP_LABELS = {china:'China',apac_ex_china:'APAC (excl. China)',eu:'European Union',us:'United States',uk:'United Kingdom',latam:'Latin America',middle_east:'Middle East',none:'None — no restrictions'};
+const LANG_LABELS = {french:'French',german:'German',spanish:'Spanish',mandarin:'Mandarin',japanese:'Japanese',none:'None / English only'};
 
-const MODEL_CHART_LABELS = {
-  bpo:['BPO'], captive:['Self','Owned'], deloitte:['Deloitte','Captive'], bott:['BOTT']
+function buildSPov(){const p={};SA_PARAMS.forEach(x=>{p[x.id]={...x.pov};});return p;}
+function buildLPov(){const p={};Object.assign(p,JSON.parse(JSON.stringify(LOC_DEFAULT_POV)));return p;}
+const S_DEFAULT_POV=buildSPov();
+const L_DEFAULT_POV_COPY=JSON.parse(JSON.stringify(LOC_DEFAULT_POV));
+const S={
+  view:'participant',module:'sourcing',
+  sPStep:'name',sPName:'',sPScores:{},
+  sVotes:[],sFTab:'summary',
+  sPov:buildSPov(),
+  lPStep:'name',lPName:'',lFilters:{},lPScores:{},
+  lVotes:[],lFTab:'summary',
+  lPov:buildLPov(),
+  session:'Workshop Session'
 };
 
-// ══════════════════════════════════════════════════════
-// POV STATE — separate from FRAMEWORK so defaults are preserved
-// ══════════════════════════════════════════════════════
-function buildDefaultPov() {
-  const pov = {};
-  ALL_PARAMS.forEach(p => { pov[p.id] = {...p.pov}; });
-  return pov;
-}
-const DEFAULT_POV = buildDefaultPov();
+const SUPA_URL='https://fgugfposmznktqyfahgh.supabase.co';
+const SUPA_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZndWdmcG9zbXpua3RxeWZhaGdoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzYzNDkxMTgsImV4cCI6MjA5MTkyNTExOH0.LToLbU77JeYUoiOUCRonIEK5RBCHp4tw6PwX0KA5whI';
+const db=supabase.createClient(SUPA_URL,SUPA_KEY);
 
-// ══════════════════════════════════════════════════════
-// APP STATE
-// ══════════════════════════════════════════════════════
-// ══════════════════════════════════════════════════════
-// SUPABASE
-// ══════════════════════════════════════════════════════
-const SUPABASE_URL = 'https://fgugfposmznktqyfahgh.supabase.co';
-const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZndWdmcG9zbXpua3RxeWZhaGdoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzYzNDkxMTgsImV4cCI6MjA5MTkyNTExOH0.LToLbU77JeYUoiOUCRonIEK5RBCHp4tw6PwX0KA5whI';
-const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
-const S = {
-  view:'participant', pStep:'name', pName:'', pScores:{},
-  votes:[], fTab:'summary', session:'Workshop Session',
-  pov: buildDefaultPov()   // live PoV scores — editable in config tab
-};
-
-// ══════════════════════════════════════════════════════
-// CALCULATIONS — uses S.pov, not hardcoded p.pov
-// ══════════════════════════════════════════════════════
-function calculate(votes) {
-  if (!votes || votes.length === 0) return null;
-  const avg = {};
-  ALL_PARAMS.forEach(p => {
-    const vals = votes.map(v=>v.scores[p.id]).filter(x=>x!=null&&!isNaN(x));
-    avg[p.id] = vals.length ? vals.reduce((a,b)=>a+b,0)/vals.length : 0;
+function calcSourcing(votes){
+  if(!votes||!votes.length)return null;
+  const avg={};
+  SA_PARAMS.forEach(p=>{
+    const v=votes.map(x=>x.scores[p.id]).filter(x=>x!=null);
+    avg[p.id]=v.length?v.reduce((a,b)=>a+b,0)/v.length:0;
   });
-  const res = {};
-  MODELS.forEach(m => {
-    res[m.id] = { total:0, maxPossible:0, byCategory:{} };
-    FRAMEWORK.forEach(c => { res[m.id].byCategory[c.id] = {total:0,maxPossible:0,name:c.name}; });
+  const res={};
+  SOURCING_MODELS.forEach(m=>{
+    res[m.id]={total:0,maxPossible:0,byCategory:{}};
+    SF.forEach(c=>{res[m.id].byCategory[c.id]={total:0,maxPossible:0,name:c.name};});
   });
-  FRAMEWORK.forEach(cat => {
-    cat.params.forEach(p => {
-      const w = avg[p.id];
-      MODELS.forEach(m => {
-        const ws = w * S.pov[p.id][m.id];   // ← uses live S.pov
-        const mp = w * 5;
-        res[m.id].total += ws; res[m.id].maxPossible += mp;
-        res[m.id].byCategory[cat.id].total += ws; res[m.id].byCategory[cat.id].maxPossible += mp;
-      });
+  SF.forEach(cat=>{cat.params.forEach(p=>{
+    const w=avg[p.id];
+    SOURCING_MODELS.forEach(m=>{
+      const ws=w*S.sPov[p.id][m.id],mp=w*5;
+      res[m.id].total+=ws;res[m.id].maxPossible+=mp;
+      res[m.id].byCategory[cat.id].total+=ws;res[m.id].byCategory[cat.id].maxPossible+=mp;
     });
+  });});
+  SOURCING_MODELS.forEach(m=>{
+    const r=res[m.id];
+    r.norm=r.maxPossible>0?r.total/r.maxPossible:0;r.pct=Math.round(r.norm*1000)/10;
+    Object.values(r.byCategory).forEach(c=>{c.norm=c.maxPossible>0?c.total/c.maxPossible:0;c.pct=Math.round(c.norm*1000)/10;});
   });
-  MODELS.forEach(m => {
-    const r = res[m.id];
-    r.norm = r.maxPossible > 0 ? r.total/r.maxPossible : 0;
-    r.pct  = Math.round(r.norm*1000)/10;
-    Object.values(r.byCategory).forEach(c => {
-      c.norm = c.maxPossible > 0 ? c.total/c.maxPossible : 0;
-      c.pct  = Math.round(c.norm*1000)/10;
+  const ranked=[...SOURCING_MODELS].sort((a,b)=>res[b.id].norm-res[a.id].norm);
+  const pCatAvgs=votes.map(v=>({name:v.name,catAvgs:SF.map(cat=>{const vs=cat.params.map(p=>v.scores[p.id]).filter(x=>x!=null);return vs.length?+(vs.reduce((a,b)=>a+b,0)/vs.length).toFixed(2):0;})}));
+  const catOv=SF.map(cat=>{const vs=votes.flatMap(v=>cat.params.map(p=>v.scores[p.id]).filter(x=>x!=null));return{cat,avg:vs.length?vs.reduce((a,b)=>a+b,0)/vs.length:0};});
+  const maxA=Math.max(...catOv.map(c=>c.avg));
+  const topCats=catOv.filter(c=>Math.abs(c.avg-maxA)<0.01).map(c=>c.cat);
+  return{avg,res,ranked,pCatAvgs,topCats};
+}
+
+function getElim(filters){
+  const r={};COUNTRIES.forEach(c=>{r[c.id]=null;});
+  if(filters.tzRegion&&filters.tzRegion!=='global'&&filters.tzOverlap){
+    const surv=TZ_SURVIVORS[filters.tzRegion][parseInt(filters.tzOverlap)]||[];
+    COUNTRIES.forEach(c=>{if(!surv.includes(c.id))r[c.id]='T';});
+  }
+  if(filters.compliance){filters.compliance.forEach(reg=>{if(reg!=='none'&&COMP_REGIONS[reg]){COMP_REGIONS[reg].forEach(cid=>{if(!r[cid])r[cid]='C';});}});}
+  if(filters.languages){filters.languages.forEach(lang=>{if(lang!=='none'&&LANG_ELIM[lang]){LANG_ELIM[lang].forEach(cid=>{if(!r[cid])r[cid]='L';});}});}
+  return r;
+}
+
+function getSurvivingCountries(lVotes){
+  const elimByAny=new Set();
+  lVotes.forEach(v=>{
+    const f=v.scores._filters||{};
+    const e=getElim(f);
+    Object.entries(e).forEach(([cid,reason])=>{if(reason)elimByAny.add(cid);});
+  });
+  return COUNTRIES.filter(c=>!elimByAny.has(c.id));
+}
+
+function calcLocation(lVotes){
+  if(!lVotes||!lVotes.length)return null;
+  const avg={};
+  L_PARAMS.forEach(p=>{
+    const vs=lVotes.map(v=>v.scores[p.id]).filter(x=>x!=null&&!isNaN(x));
+    avg[p.id]=vs.length?vs.reduce((a,b)=>a+b,0)/vs.length:0;
+  });
+  const surviving=getSurvivingCountries(lVotes);
+  if(!surviving.length)return{avg,res:{},ranked:[],pCatAvgs:[],topCats:[],surviving:[]};
+  const res={};
+  surviving.forEach(country=>{
+    res[country.id]={name:country.name,total:0,maxPossible:0,byCategory:{}};
+    LC.forEach(cat=>{res[country.id].byCategory[cat.id]={total:0,maxPossible:0,name:cat.name};});
+  });
+  LC.forEach(cat=>{cat.params.forEach(p=>{
+    const w=avg[p.id];
+    surviving.forEach(country=>{
+      const pov=S.lPov[country.id][p.id];
+      const ws=w*pov,mp=w*5;
+      res[country.id].total+=ws;res[country.id].maxPossible+=mp;
+      res[country.id].byCategory[cat.id].total+=ws;res[country.id].byCategory[cat.id].maxPossible+=mp;
     });
+  });});
+  surviving.forEach(country=>{
+    const r=res[country.id];
+    r.norm=r.maxPossible>0?r.total/r.maxPossible:0;r.pct=Math.round(r.norm*1000)/10;
+    Object.values(r.byCategory).forEach(c=>{c.norm=c.maxPossible>0?c.total/c.maxPossible:0;c.pct=Math.round(c.norm*1000)/10;});
   });
-  const ranked = [...MODELS].sort((a,b) => res[b.id].norm - res[a.id].norm);
-  const pCatAvgs = votes.map(vote => ({
-    name: vote.name,
-    catAvgs: FRAMEWORK.map(cat => {
-      const vals = cat.params.map(p=>vote.scores[p.id]).filter(x=>x!=null);
-      return vals.length ? +(vals.reduce((a,b)=>a+b,0)/vals.length).toFixed(2) : 0;
-    })
-  }));
-  const catOverall = FRAMEWORK.map(cat => {
-    const vals = votes.flatMap(v=>cat.params.map(p=>v.scores[p.id]).filter(x=>x!=null));
-    return { cat, avg: vals.length ? vals.reduce((a,b)=>a+b,0)/vals.length : 0 };
-  });
-  const maxAvg = Math.max(...catOverall.map(c=>c.avg));
-  const topCats = catOverall.filter(c=>Math.abs(c.avg-maxAvg)<0.01).map(c=>c.cat);
-  return { avg, res, ranked, pCatAvgs, topCats };
+  const ranked=[...surviving].sort((a,b)=>res[b.id].norm-res[a.id].norm);
+  const pCatAvgs=lVotes.map(v=>({name:v.name,catAvgs:LC.map(cat=>{const vs=cat.params.map(p=>v.scores[p.id]).filter(x=>x!=null);return vs.length?+(vs.reduce((a,b)=>a+b,0)/vs.length).toFixed(2):0;})}));
+  const catOv=LC.map(cat=>{const vs=lVotes.flatMap(v=>cat.params.map(p=>v.scores[p.id]).filter(x=>x!=null));return{cat,avg:vs.length?vs.reduce((a,b)=>a+b,0)/vs.length:0};});
+  const maxA=Math.max(...catOv.map(c=>c.avg));
+  const topCats=catOv.filter(c=>Math.abs(c.avg-maxA)<0.01).map(c=>c.cat);
+  return{avg,res,ranked,pCatAvgs,topCats,surviving};
 }
 
-// ══════════════════════════════════════════════════════
-// CHARTS
-// ══════════════════════════════════════════════════════
-const CHARTS = {};
-function mkChart(id, cfg) {
-  if (CHARTS[id]) { CHARTS[id].destroy(); delete CHARTS[id]; }
-  const el = document.getElementById(id);
-  if (!el) return;
-  CHARTS[id] = new Chart(el, cfg);
+const CHARTS={};
+function mkChart(id,cfg){if(CHARTS[id]){CHARTS[id].destroy();delete CHARTS[id];}const el=document.getElementById(id);if(!el)return;CHARTS[id]=new Chart(el,cfg);}
+function bdg(v){return '<span class="bdg '+(v>=1&&v<=5?'b'+v:'b3')+'">'+v+'</span>';}
+const P_COLORS=['#1b5e20','#00695c','#558b2f','#2e5c8e','#6a4a7a','#8b5e3a'];
+
+function drawGroupedBar(canvasId,pCatAvgs,catLabels){
+  mkChart(canvasId,{type:'bar',data:{labels:catLabels,datasets:pCatAvgs.map((p,i)=>({label:p.name,data:p.catAvgs,backgroundColor:P_COLORS[i%P_COLORS.length]+'cc',borderColor:P_COLORS[i%P_COLORS.length],borderWidth:1,borderRadius:3}))},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{min:0,max:5,ticks:{stepSize:1,font:{size:10}},grid:{color:'rgba(0,0,0,0.05)'}},x:{ticks:{font:{size:9},autoSkip:false,maxRotation:0},grid:{display:false}}}}});
 }
 
-function bdg(v) {
-  return `<span class="bdg ${['','b1','b2','b3','b4','b5'][v]||'b3'}">${v}</span>`;
+function drawSourcingModelBar(data){
+  const sorted=data.ranked;
+  mkChart('sModelBar',{type:'bar',data:{labels:sorted.map(m=>S_MDL_LABELS[m.id]),datasets:[{data:sorted.map(m=>data.res[m.id].pct),backgroundColor:sorted.map(m=>m.color+'cc'),borderColor:sorted.map(m=>m.color),borderWidth:1,borderRadius:4}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:v=>v.raw+'%'}}},scales:{y:{min:0,max:100,ticks:{callback:v=>v+'%',font:{size:10}},grid:{color:'rgba(0,0,0,0.05)'}},x:{ticks:{font:{size:10},autoSkip:false,maxRotation:0},grid:{display:false}}}}});
 }
 
-function drawGroupedBar(data) {
-  const pColors = ['#1b5e20','#00695c','#558b2f','#2e5c8e','#6a4a7a','#8b5e3a'];
-  mkChart('groupedBar', {
-    type:'bar',
-    data:{
-      labels: CAT_CHART_LABELS,
-      datasets: data.pCatAvgs.map((p,i)=>({
-        label:p.name, data:p.catAvgs,
-        backgroundColor:pColors[i%pColors.length]+'cc',
-        borderColor:pColors[i%pColors.length], borderWidth:1, borderRadius:3
-      }))
-    },
-    options:{
-      responsive:true, maintainAspectRatio:false,
-      plugins:{legend:{display:false}},
-      scales:{
-        y:{min:0,max:5,ticks:{stepSize:1,font:{size:10}},grid:{color:'rgba(0,0,0,0.05)'}},
-        x:{ticks:{font:{size:9},autoSkip:false,maxRotation:0},grid:{display:false}}
-      }
-    }
-  });
+function drawLocBar(data){
+  if(!data.ranked||!data.ranked.length)return;
+  const sorted=data.ranked;
+  mkChart('lLocBar',{type:'bar',data:{labels:sorted.map(c=>data.res[c.id].name),datasets:[{data:sorted.map(c=>data.res[c.id].pct),backgroundColor:sorted.map((_,i)=>P_COLORS[i%P_COLORS.length]+'cc'),borderColor:sorted.map((_,i)=>P_COLORS[i%P_COLORS.length]),borderWidth:1,borderRadius:4}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:v=>v.raw+'%'}}},scales:{y:{min:0,max:100,ticks:{callback:v=>v+'%',font:{size:10}},grid:{color:'rgba(0,0,0,0.05)'}},x:{ticks:{font:{size:10},autoSkip:false,maxRotation:30,maxTicksLimit:12},grid:{display:false}}}}});
 }
 
-function drawModelBar(data) {
-  const sorted = data.ranked;
-  mkChart('modelBar', {
-    type:'bar',
-    data:{
-      labels: sorted.map(m=>MODEL_CHART_LABELS[m.id]),
-      datasets:[{
-        data:sorted.map(m=>data.res[m.id].pct),
-        backgroundColor:sorted.map(m=>m.color+'cc'),
-        borderColor:sorted.map(m=>m.color), borderWidth:1, borderRadius:4
-      }]
-    },
-    options:{
-      responsive:true, maintainAspectRatio:false,
-      plugins:{legend:{display:false},tooltip:{callbacks:{label:v=>`${v.raw}%`}}},
-      scales:{
-        y:{min:0,max:100,ticks:{callback:v=>v+'%',font:{size:10}},grid:{color:'rgba(0,0,0,0.05)'}},
-        x:{ticks:{font:{size:10},autoSkip:false,maxRotation:0},grid:{display:false}}
-      }
-    }
-  });
-}
-
-// ══════════════════════════════════════════════════════
-// PARTICIPANT VIEWS
-// ══════════════════════════════════════════════════════
-function renderParticipant() {
-  const app = document.getElementById('app');
-  if (S.pStep === 'name') {
-    app.innerHTML = `
-    <div class="page">
-      <div class="hero">
-        <h2>GBS Blueprint360</h2>
-        <p>Welcome to the Target Sourcing Model tool. Your inputs will help identify the most suitable sourcing model for your organisation, by evaluating against the below 6 categories.</p>
-        <div class="cat-chips">${FRAMEWORK.map(c=>`<span class="chip">${c.name}</span>`).join('')}</div>
-        <p class="hero-date">${new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}</p>
-      </div>
-      <div class="card">
-        <label class="f-label">Your full name</label>
-        <input class="f-input" id="nameInput" type="text" placeholder="e.g. Sarah Johnson" autocomplete="off"/>
-        <div style="margin-top:16px;"><button class="btn btn-g" id="startBtn" onclick="startVoting()" disabled>Begin Assessment →</button></div>
-      </div>
-    </div>`;
-    const inp = document.getElementById('nameInput');
-    const btn = document.getElementById('startBtn');
-    inp.addEventListener('input', ()=>{ btn.disabled = inp.value.trim().length < 2; });
-    inp.addEventListener('keydown', e=>{ if(e.key==='Enter'&&!btn.disabled) startVoting(); });
+function renderSourcingParticipant(){
+  const app=document.getElementById('app');
+  if(S.sPStep==='name'){
+    app.innerHTML='<div class="page"><div class="hero"><h2>GBS Blueprint360</h2><p>Welcome to the Target Sourcing Model tool. Your inputs will help identify the most suitable sourcing model for your organisation, by evaluating against the below 6 categories.</p><div class="cat-chips">'+SF.map(c=>'<span class="chip">'+c.name+'</span>').join('')+'</div><p class="hero-date">'+new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})+'</p></div><div class="card"><label class="f-label">Your full name</label><input class="f-input" id="sNameInput" type="text" placeholder="e.g. Sarah Johnson" autocomplete="off"/><div style="margin-top:16px;"><button class="btn btn-g" id="sStartBtn" onclick="startSVoting()" disabled>Begin Assessment \u2192</button></div></div></div>';
+    const inp=document.getElementById('sNameInput'),btn=document.getElementById('sStartBtn');
+    inp.addEventListener('input',()=>{btn.disabled=inp.value.trim().length<2;});
+    inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&!btn.disabled)startSVoting();});
     inp.focus();
-
-  } else if (S.pStep === 'voting') {
-    const total = ALL_PARAMS.length;
-    const answered = Object.keys(S.pScores).filter(k=>S.pScores[k]!=null).length;
-    const pct = Math.round((answered/total)*100);
-    let html = `<div class="page">
-      <div class="prog-wrap">
-        <div class="prog-info">
-          <span>For each statement, indicate how strongly it reflects your organisation's priorities</span>
-          <span style="white-space:nowrap;">${answered} / ${total}</span>
-        </div>
-        <div class="prog-track"><div class="prog-fill" style="width:${pct}%"></div></div>
-      </div>`;
-    FRAMEWORK.forEach(cat => {
-      html += `<div class="card"><div class="cat-hdr"><span class="cat-hdr-name">${cat.name}</span><span class="cat-hdr-n">${cat.params.length} questions</span></div>`;
-      cat.params.forEach(p => {
-        const sel = S.pScores[p.id];
-        html += `<div class="param">
-          <div class="param-name">${p.name}</div>
-          <div class="param-q">${p.q}</div>
-          <div class="scale-btns">${[1,2,3,4,5].map(n=>`<button class="sc${sel===n?' on':''}" onclick="setScore('${p.id}',${n})">${n}</button>`).join('')}</div>
-          <div class="scale-lbls">${SCALE_LABELS.map(l=>`<span class="scale-lbl">${l}</span>`).join('')}</div>
-        </div>`;
+  } else if(S.sPStep==='voting'){
+    const total=SA_PARAMS.length,answered=Object.keys(S.sPScores).filter(k=>S.sPScores[k]!=null).length,pct=Math.round((answered/total)*100);
+    let html='<div class="page"><div class="prog-wrap"><div class="prog-info"><span>For each statement, indicate how strongly it reflects your organisation\'s priorities</span><span style="white-space:nowrap;">'+answered+' / '+total+'</span></div><div class="prog-track"><div class="prog-fill" style="width:'+pct+'%"></div></div></div>';
+    SF.forEach(cat=>{
+      html+='<div class="card"><div class="cat-hdr"><span class="cat-hdr-name">'+cat.name+'</span><span class="cat-hdr-n">'+cat.params.length+' questions</span></div>';
+      cat.params.forEach(p=>{
+        const sel=S.sPScores[p.id];
+        html+='<div class="param"><div class="param-name">'+p.name+'</div><div class="param-q">'+p.q+'</div><div class="scale-btns">'+[1,2,3,4,5].map(n=>'<button class="sc'+(sel===n?' on':'')+'" onclick="setSScore(\''+p.id+'\','+n+')">'+n+'</button>').join('')+'</div><div class="scale-lbls">'+SCALE_LABELS.map(l=>'<span class="scale-lbl">'+l+'</span>').join('')+'</div></div>';
       });
-      html += `</div>`;
+      html+='</div>';
     });
-    html += `</div>`;
-    app.innerHTML = html;
-    let bar = document.getElementById('sticky-bar');
-    if (!bar) { bar = document.createElement('div'); bar.id='sticky-bar'; bar.className='sticky-submit'; document.body.appendChild(bar); }
-    updateStickyBar(answered, total);
-
-  } else if (S.pStep === 'submitted') {
+    html+='</div>';
+    app.innerHTML=html;
+    let bar=document.getElementById('sticky-bar');
+    if(!bar){bar=document.createElement('div');bar.id='sticky-bar';bar.className='sticky-submit';document.body.appendChild(bar);}
+    updateSBar(answered,total);
+  } else if(S.sPStep==='submitted'){
     removeStickyBar();
-    app.innerHTML = `<div class="page"><div class="card"><div class="submitted">
-      <div class="check-circle">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2e7d32" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-      </div>
-      <h3>Thank you, ${S.pName}</h3>
-      <p>Your responses have been recorded.<br>Please wait for the facilitator to share the results.</p>
-      <button class="btn btn-out" onclick="voteAgain()">Vote as a different person</button>
-    </div></div></div>`;
+    app.innerHTML='<div class="page"><div class="card"><div class="submitted"><div class="check-circle"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2e7d32" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div><h3>Thank you, '+S.sPName+'</h3><p>Your responses have been recorded.<br>Please wait for the facilitator to share the results.</p><button class="btn btn-out" onclick="sVoteAgain()">Vote as a different person</button></div></div></div>';
   }
 }
 
-// ══════════════════════════════════════════════════════
-// FACILITATOR VIEWS
-// ══════════════════════════════════════════════════════
-function renderFacilitator() {
-  const app = document.getElementById('app');
-  removeStickyBar();
-  const data = calculate(S.votes);
+function filtersComplete(){
+  const tzOk=S.lFilters.tzRegion==='global'||(S.lFilters.tzRegion&&S.lFilters.tzOverlap);
+  const compOk=S.lFilters.compliance&&S.lFilters.compliance.length>0;
+  const langOk=S.lFilters.languages&&S.lFilters.languages.length>0;
+  return tzOk&&compOk&&langOk;
+}
 
-  // Check if any PoV scores have been modified from defaults (used in config tab only)
+function countSurviving(){
+  const e=getElim(S.lFilters);
+  return COUNTRIES.filter(c=>!e[c.id]).length;
+}
 
-  let html = `<div class="page">
-    <div class="fac-top">
-      <div>
-        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
-          <span class="session-badge"><span class="live-dot"></span>${S.session}</span>
-          <span style="font-size:12px;color:#7a9a7a;">${S.votes.length} participant${S.votes.length!==1?'s':''} voted</span>
-
-        </div>
-        <div class="voter-chips">
-          ${S.votes.length ? S.votes.map(v=>`<span class="voter-chip"><span class="vdot"></span>${v.name}</span>`).join('') : '<span style="font-size:12px;color:#9ab89a;">No votes yet — waiting for participants</span>'}
-        </div>
-      </div>
-      <button class="btn btn-del" onclick="resetVotes()">Reset session</button>
-    </div>
-
-    <div class="tabs">
-      <button class="tab${S.fTab==='summary'?' on':''}" onclick="setTab('summary')">Votes Summary</button>
-      <button class="tab${S.fTab==='recommendation'?' on':''}" onclick="setTab('recommendation')">Recommendation</button>
-    </div>`;
-
-  if (S.fTab === 'summary') {
-    if (!data) {
-      html += `<div class="card"><div class="empty"><div class="empty-icon">📊</div><p>Results will appear here once participants submit their responses.</p></div></div>`;
-    } else {
-      html += renderSummaryTab(data);
-    }
-  } else if (S.fTab === 'recommendation') {
-    if (!data) {
-      html += `<div class="card"><div class="empty"><div class="empty-icon">📊</div><p>Results will appear here once participants submit their responses.</p></div></div>`;
-    } else {
-      html += renderRecommendationTab(data);
-    }
-  } else {
-    html += renderConfigTab();
+function renderLocationParticipant(){
+  const app=document.getElementById('app');
+  if(S.lPStep==='name'){
+    app.innerHTML='<div class="page"><div class="hero"><h2>GBS Blueprint360</h2><p>Welcome to the Target Location module. Your inputs will help identify the most suitable GBS locations for your organisation, filtered against your operational requirements and evaluated across 4 key categories.</p><div class="cat-chips">'+LC.map(c=>'<span class="chip">'+c.name+'</span>').join('')+'</div><p class="hero-date">'+new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})+'</p></div><div class="card"><label class="f-label">Your full name</label><input class="f-input" id="lNameInput" type="text" placeholder="e.g. Sarah Johnson" autocomplete="off"/><div style="margin-top:16px;"><button class="btn btn-g" id="lStartBtn" onclick="startLFilters()" disabled>Begin Assessment \u2192</button></div></div></div>';
+    const inp=document.getElementById('lNameInput'),btn=document.getElementById('lStartBtn');
+    inp.addEventListener('input',()=>{btn.disabled=inp.value.trim().length<2;});
+    inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&!btn.disabled)startLFilters();});
+    inp.focus();
+  } else if(S.lPStep==='filters'){
+    renderLocationFilters();
+  } else if(S.lPStep==='voting'){
+    renderLocationVoting();
+  } else if(S.lPStep==='submitted'){
+    removeStickyBar();
+    app.innerHTML='<div class="page"><div class="card"><div class="submitted"><div class="check-circle"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2e7d32" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div><h3>Thank you, '+S.lPName+'</h3><p>Your responses have been recorded.<br>Please wait for the facilitator to share the results.</p><button class="btn btn-out" onclick="lVoteAgain()">Vote as a different person</button></div></div></div>';
   }
+}
 
-  html += `</div>`;
-  app.innerHTML = html;
-
-  requestAnimationFrame(() => {
-    if (S.fTab === 'summary' && data) drawGroupedBar(data);
-    if (S.fTab === 'recommendation' && data) drawModelBar(data);
+function renderLocationFilters(){
+  const app=document.getElementById('app');
+  const surv=countSurviving();
+  const ccClass=surv===0?'danger':surv<=3?'warn':'';
+  let html='<div class="page">';
+  html+='<div class="prog-wrap"><div class="prog-info"><span>Hi '+S.lPName+' — Step 1 of 2: Set your primary requirements</span><span style="white-space:nowrap;">'+COUNTRIES.length+' countries in scope</span></div><div class="prog-track"><div class="prog-fill" style="width:50%"></div></div></div>';
+  html+='<div class="card"><div class="cat-hdr"><span class="cat-hdr-name">Primary Filters</span><span class="cat-hdr-n">These will eliminate locations that do not meet your requirements</span></div>';
+  // Timezone
+  html+='<div class="filter-section"><div class="filter-label">Timezone Coverage</div><div class="filter-desc">Select the region your operations are based in and the minimum daily overlap you need with your GBS location.</div><div class="filter-row"><select class="f-select" id="tzRegion" onchange="updateLF(\'tzRegion\',this.value)"><option value="">Select region of operations...</option><option value="americas"'+(S.lFilters.tzRegion==='americas'?' selected':'')+'>Americas</option><option value="emea"'+(S.lFilters.tzRegion==='emea'?' selected':'')+'>EMEA</option><option value="apac"'+(S.lFilters.tzRegion==='apac'?' selected':'')+'>APAC</option><option value="global"'+(S.lFilters.tzRegion==='global'?' selected':'')+'>Global (no timezone preference)</option></select>';
+  const tzDisabled=(!S.lFilters.tzRegion||S.lFilters.tzRegion==='global')?' disabled':'';
+  html+='<select class="f-select" id="tzOverlap" onchange="updateLF(\'tzOverlap\',this.value)"'+tzDisabled+'><option value="">Minimum overlap required...</option><option value="2"'+(S.lFilters.tzOverlap==='2'?' selected':'')+'>2 hours</option><option value="4"'+(S.lFilters.tzOverlap==='4'?' selected':'')+'>4 hours</option><option value="6"'+(S.lFilters.tzOverlap==='6'?' selected':'')+'>6 hours</option><option value="8"'+(S.lFilters.tzOverlap==='8'?' selected':'')+'>8 hours</option></select></div></div>';
+  // Compliance
+  html+='<div class="filter-section"><div class="filter-label">Data & Compliance Requirements</div><div class="filter-desc">Select any regions that are off-limits for your data and compliance requirements. Locations in these regions will be eliminated.</div><div class="chk-grid">';
+  ['china','apac_ex_china','eu','us','uk','latam','middle_east','none'].forEach(r=>{
+    const chk=(S.lFilters.compliance||[]).includes(r)?' checked':'';
+    html+='<label class="chk-item"><input type="checkbox" value="'+r+'"'+chk+' onchange="updateLFMulti(\'compliance\',\''+r+'\',this.checked)"><span>'+COMP_LABELS[r]+'</span></label>';
   });
+  html+='</div></div>';
+  // Language
+  html+='<div class="filter-section"><div class="filter-label">Non-English Language Requirements</div><div class="filter-desc">Select any languages beyond English that your GBS operations require. Locations without meaningful capability in the selected language(s) will be eliminated.</div><div class="chk-grid">';
+  ['french','german','spanish','mandarin','japanese','none'].forEach(l=>{
+    const chk=(S.lFilters.languages||[]).includes(l)?' checked':'';
+    html+='<label class="chk-item"><input type="checkbox" value="'+l+'"'+chk+' onchange="updateLFMulti(\'languages\',\''+l+'\',this.checked)"><span>'+LANG_LABELS[l]+'</span></label>';
+  });
+  html+='</div>';
+  // Counter
+  html+='<div class="cc-box '+ccClass+'" id="cc-box"><span class="cc-num">'+surv+'</span><span>of '+COUNTRIES.length+' countries remain based on your selections'+(surv===0?' — please adjust your filters to continue':'')+'</span></div>';
+  html+='</div>';
+  const btnDisabled=(!filtersComplete()||surv===0)?' disabled':'';
+  html+='<button class="btn btn-g" id="lContinueBtn"'+btnDisabled+' onclick="proceedToLVoting()" style="margin-top:4px;">Continue to Assessment \u2192</button></div>';
+  app.innerHTML=html;
 }
 
-// ── SUMMARY TAB ───────────────────────────────────────
-function renderSummaryTab(data) {
-  const pColors = ['#1b5e20','#00695c','#558b2f','#2e5c8e','#6a4a7a','#8b5e3a'];
+function renderLocationVoting(){
+  const app=document.getElementById('app');
+  const total=L_PARAMS.length,answered=Object.keys(S.lPScores).filter(k=>S.lPScores[k]!=null).length,pct=Math.round((answered/total)*100);
+  let html='<div class="page"><div class="prog-wrap"><div class="prog-info"><span>Step 2 of 2 — For each statement, indicate how strongly it reflects your organisation\'s priorities</span><span style="white-space:nowrap;">'+answered+' / '+total+'</span></div><div class="prog-track"><div class="prog-fill" style="width:'+pct+'%"></div></div></div>';
+  LC.forEach(cat=>{
+    html+='<div class="card"><div class="cat-hdr"><span class="cat-hdr-name">'+cat.name+'</span><span class="cat-hdr-n">'+cat.params.length+' questions</span></div>';
+    cat.params.forEach(p=>{
+      const sel=S.lPScores[p.id];
+      html+='<div class="param"><div class="param-name">'+p.name+'</div><div class="param-q">'+p.q+'</div><div class="scale-btns">'+[1,2,3,4,5].map(n=>'<button class="sc'+(sel===n?' on':'')+'" onclick="setLScore(\''+p.id+'\','+n+')">'+n+'</button>').join('')+'</div><div class="scale-lbls">'+SCALE_LABELS.map(l=>'<span class="scale-lbl">'+l+'</span>').join('')+'</div></div>';
+    });
+    html+='</div>';
+  });
+  html+='</div>';
+  app.innerHTML=html;
+  let bar=document.getElementById('sticky-bar');
+  if(!bar){bar=document.createElement('div');bar.id='sticky-bar';bar.className='sticky-submit';document.body.appendChild(bar);}
+  updateLBar(answered,total);
+}
+
+function renderSourcingFacilitator(){
+  const app=document.getElementById('app');
+  removeStickyBar();
+  const data=calcSourcing(S.sVotes);
+  let html='<div class="page"><div class="fac-top"><div><div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;"><span class="session-badge"><span class="live-dot"></span>'+S.session+'</span><span style="font-size:12px;color:#7a9a7a;">'+S.sVotes.length+' participant'+(S.sVotes.length!==1?'s':'')+' voted</span></div><div class="voter-chips">'+(S.sVotes.length?S.sVotes.map(v=>'<span class="voter-chip"><span class="vdot"></span>'+v.name+'</span>').join(''):'<span style="font-size:12px;color:#9ab89a;">No votes yet</span>')+'</div></div><button class="btn btn-del" onclick="resetSVotes()">Reset session</button></div>';
+  html+='<div class="tabs"><button class="tab'+(S.sFTab==='summary'?' on':'')+'" onclick="setTab(\'s\',\'summary\')">Votes Summary</button><button class="tab'+(S.sFTab==='recommendation'?' on':'')+'" onclick="setTab(\'s\',\'recommendation\')">Sourcing Recommendation</button></div>';
+  if(S.sFTab==='summary'){html+=data?renderSSummary(data):'<div class="card"><div class="empty"><div class="empty-icon">\u{1F4CA}</div><p>Results will appear once participants submit their responses.</p></div></div>';}
+  else{html+=data?renderSRecommendation(data):'<div class="card"><div class="empty"><div class="empty-icon">\u{1F4CA}</div><p>Results will appear once participants submit their responses.</p></div></div>';}
+  html+='</div>';
+  app.innerHTML=html;
+  requestAnimationFrame(()=>{if(S.sFTab==='summary'&&data)drawGroupedBar('sGroupedBar',data.pCatAvgs,S_CAT_LABELS);if(S.sFTab==='recommendation'&&data)drawSourcingModelBar(data);});
+}
+
+function renderSSummary(data){
   let bannerText;
-  if (data.topCats.length === FRAMEWORK.length) {
-    bannerText = 'All 6 categories are equally important to you, based on your inputs';
-  } else if (data.topCats.length === 1) {
-    bannerText = `<strong>${data.topCats[0].name}</strong> is the highest priority consideration, based on your inputs`;
-  } else {
-    const names = data.topCats.map(c=>`<strong>${c.name}</strong>`);
-    const last = names.pop();
-    bannerText = `${names.join(', ')} and ${last} are equally the highest priority considerations, based on your inputs`;
+  if(data.topCats.length===SF.length)bannerText='All 6 categories are equally important to you, based on your inputs';
+  else if(data.topCats.length===1)bannerText='<strong>'+data.topCats[0].name+'</strong> is the highest priority consideration, based on your inputs';
+  else{const ns=data.topCats.map(c=>'<strong>'+c.name+'</strong>');const last=ns.pop();bannerText=ns.join(', ')+' and '+last+' are equally the highest priority considerations, based on your inputs';}
+  let html='<div class="r-banner"><p class="main">'+bannerText+'</p></div>';
+  html+='<div class="card"><p class="card-lbl">Priority by category — participant comparison</p><div class="legend">'+S.sVotes.map((v,i)=>'<span class="leg"><span class="ldot" style="background:'+P_COLORS[i%P_COLORS.length]+';"></span>'+v.name+'</span>').join('')+'</div><div style="position:relative;width:100%;height:280px;"><canvas id="sGroupedBar" role="img" aria-label="Category priority scores per participant">Priority scores.</canvas></div></div>';
+  // Table with category grouping (rowspan/colspan)
+  html+='<div class="card"><p class="card-lbl">Parameter scores by participant</p><div class="tbl-scroll"><table class="stbl"><thead><tr><th class="nc" rowspan="2">Participant</th>';
+  SF.forEach(cat=>{html+='<th class="cat-th" colspan="'+cat.params.length+'">'+cat.name+'</th>';});
+  html+='</tr><tr>';
+  SF.forEach(cat=>{cat.params.forEach(p=>{html+='<th title="'+p.q+'">'+p.name+'</th>';});});
+  html+='</tr></thead><tbody>';
+  S.sVotes.forEach((v,i)=>{
+    html+='<tr><td class="nc"><span style="display:flex;align-items:center;gap:5px;"><span style="width:8px;height:8px;border-radius:2px;background:'+P_COLORS[i%P_COLORS.length]+';flex-shrink:0;"></span>'+v.name+'</span></td>';
+    SF.forEach(cat=>{cat.params.forEach(p=>{html+='<td>'+bdg(v.scores[p.id]||'\u2014')+'</td>';});});
+    html+='</tr>';
+  });
+  if(S.sVotes.length>1){
+    html+='<tr style="background:#f8fbf8;"><td class="nc" style="font-weight:600;color:#2e5c2e;font-size:11px;">Average</td>';
+    SF.forEach(cat=>{cat.params.forEach(p=>{html+='<td><span style="font-size:10px;font-weight:600;color:#1b5e20;">'+(data.avg[p.id]!=null?data.avg[p.id].toFixed(1):'\u2014')+'</span></td>';});});
+    html+='</tr>';
   }
-  return `
-  <div class="r-banner"><p class="main">${bannerText}</p></div>
-  <div class="card">
-    <p class="card-lbl">Priority by category — participant comparison</p>
-    <div class="legend">${S.votes.map((v,i)=>`<span class="leg"><span class="ldot" style="background:${pColors[i%pColors.length]};"></span>${v.name}</span>`).join('')}</div>
-    <div style="position:relative;width:100%;height:280px;">
-      <canvas id="groupedBar" role="img" aria-label="Grouped bar chart showing category priority scores per participant">Priority scores.</canvas>
-    </div>
-  </div>
-  <div class="card">
-    <p class="card-lbl">Parameter scores by participant</p>
-    <div class="tbl-scroll">
-      <table class="stbl">
-        <thead><tr>
-          <th class="nc">Participant</th>
-          ${FRAMEWORK.map(cat=>cat.params.map(p=>`<th title="${p.q}">${p.name}</th>`).join('')).join('')}
-        </tr></thead>
-        <tbody>
-          ${S.votes.map((v,i)=>`<tr>
-            <td class="nc"><span style="display:flex;align-items:center;gap:5px;"><span style="width:8px;height:8px;border-radius:2px;background:${pColors[i%pColors.length]};flex-shrink:0;"></span>${v.name}</span></td>
-            ${FRAMEWORK.map(cat=>cat.params.map(p=>`<td>${bdg(v.scores[p.id]||'—')}</td>`).join('')).join('')}
-          </tr>`).join('')}
-          ${S.votes.length>1?`<tr style="background:#f8fbf8;">
-            <td class="nc" style="font-weight:600;color:#2e5c2e;font-size:11px;">Average</td>
-            ${FRAMEWORK.map(cat=>cat.params.map(p=>`<td><span style="font-size:10px;font-weight:600;color:#1b5e20;">${data.avg[p.id]!=null?data.avg[p.id].toFixed(1):'—'}</span></td>`).join('')).join('')}
-          </tr>`:''}
-        </tbody>
-      </table>
-    </div>
-    <p class="hint">Scroll horizontally to see all 16 parameters &nbsp;·&nbsp; Hover column headers to read the full question</p>
-  </div>`;
-}
-
-// ── RECOMMENDATION TAB ────────────────────────────────
-function renderRecommendationTab(data) {
-  const winner = data.ranked[0], runnerUp = data.ranked[1];
-  const gap = (data.res[winner.id].pct - data.res[runnerUp.id].pct).toFixed(1);
-  return `
-  <div class="r-banner">
-    <p class="main">The <strong>${winner.name}</strong> model is the ideal fit, satisfying <strong>${data.res[winner.id].pct}%</strong> of requirements</p>
-    <p class="sub">Runner-up: ${runnerUp.name} at ${data.res[runnerUp.id].pct}% — a gap of ${gap} percentage points</p>
-  </div>
-  <div class="w-row">
-    <div class="w-card w-main"><p class="wlbl">Recommended</p><p class="wname">${winner.name}</p><p class="wscore">${data.res[winner.id].pct}% fit score</p></div>
-    <div class="w-card w-2nd"><p class="wlbl">Runner-up</p><p class="wname">${runnerUp.name}</p><p class="wscore">${data.res[runnerUp.id].pct}% fit score</p></div>
-  </div>
-  <div class="card">
-    <p class="card-lbl">Overall model scores</p>
-    <div class="legend">${data.ranked.map(m=>`<span class="leg"><span class="ldot" style="background:${m.color};"></span>${m.shortName}</span>`).join('')}</div>
-    <div style="position:relative;width:100%;height:240px;">
-      <canvas id="modelBar" role="img" aria-label="Bar chart of overall sourcing model fit scores">Model fit scores.</canvas>
-    </div>
-  </div>
-  <div class="card">
-    <p class="card-lbl">Category-level breakdown — all models</p>
-    <div class="tbl-scroll">
-      <table class="stbl">
-        <thead><tr><th class="nc">Category</th>${MODELS.map(m=>`<th>${m.shortName}</th>`).join('')}</tr></thead>
-        <tbody>${FRAMEWORK.map(cat=>`<tr>
-          <td class="nc">${cat.name}</td>
-          ${MODELS.map(m=>{
-            const pct=data.res[m.id].byCategory[cat.id].pct;
-            const best=Math.max(...MODELS.map(mx=>data.res[mx.id].byCategory[cat.id].pct));
-            return `<td><span style="font-size:11px;font-weight:${pct===best?'600':'400'};color:${pct===best?'#1b5e20':'#4a6741'};">${pct}%</span></td>`;
-          }).join('')}
-        </tr>`).join('')}</tbody>
-      </table>
-    </div>
-    <p class="hint">Bold green values indicate the best performing model per category</p>
-  </div>`;
-}
-
-// ── CONFIG TAB ────────────────────────────────────────
-function renderConfigTab() {
-  const hasChanges = ALL_PARAMS.some(p =>
-    MODELS.some(m => S.pov[p.id][m.id] !== DEFAULT_POV[p.id][m.id])
-  );
-
-  let html = `
-  <div class="config-info">
-    <p>Set Deloitte's point-of-view scores for each sourcing model before running the workshop. These scores reflect how well each model satisfies each parameter, and directly drive the recommendation output.</p>
-    <div style="display:flex;gap:8px;flex-shrink:0;">
-      ${hasChanges ? `<button class="btn btn-del" onclick="resetPov()">Reset to defaults</button>` : ''}
-    </div>
-  </div>
-
-  ${hasChanges ? `<div class="pov-notice">⚠ You have customised PoV scores active. The recommendation will reflect these values, not the defaults.</div>` : ''}
-
-  <div class="card">
-    <div style="display:flex;gap:16px;margin-bottom:16px;flex-wrap:wrap;">
-      <span style="font-size:11px;color:#4a6741;font-weight:500;">Score guide:</span>
-      <span class="bdg b1" style="font-size:10px;">1 — Poor fit</span>
-      <span class="bdg b2" style="font-size:10px;">2 — Weak fit</span>
-      <span class="bdg b3" style="font-size:10px;">3 — Moderate fit</span>
-      <span class="bdg b4" style="font-size:10px;">4 — Strong fit</span>
-      <span class="bdg b5" style="font-size:10px;">5 — Ideal fit</span>
-    </div>
-    <div class="tbl-scroll">
-      <table class="stbl">
-        <thead>
-          <tr>
-            <th class="nc" style="min-width:160px;">Parameter</th>
-            ${MODELS.map(m=>`<th style="min-width:90px;">${m.shortName}</th>`).join('')}
-          </tr>
-        </thead>
-        <tbody>
-          ${FRAMEWORK.map(cat => `
-            <tr class="csep"><th colspan="5">${cat.name}</th></tr>
-            ${cat.params.map(p => `
-              <tr>
-                <td class="nc">
-                  <span style="font-weight:600;font-size:11px;">${p.name}</span>
-                  <span class="param-q-small">${p.q.length > 70 ? p.q.slice(0,70)+'…' : p.q}</span>
-                </td>
-                ${MODELS.map(m => {
-                  const val = S.pov[p.id][m.id];
-                  const isChanged = val !== DEFAULT_POV[p.id][m.id];
-                  return `<td class="pov-cell">
-                    <select class="pov-select v${val}${isChanged?' pov-changed':''}"
-                            onchange="updatePov('${p.id}','${m.id}',this.value)">
-                      ${[1,2,3,4,5].map(n=>`<option value="${n}"${val==n?' selected':''}>${n}</option>`).join('')}
-                    </select>
-                  </td>`;
-                }).join('')}
-              </tr>`).join('')}
-          `).join('')}
-        </tbody>
-      </table>
-    </div>
-    <p class="hint">Changed values are highlighted in amber &nbsp;·&nbsp; Click "Reset to defaults" to restore all original scores</p>
-  </div>`;
-
+  html+='</tbody></table></div><p class="hint">Scroll horizontally to see all 16 parameters &nbsp;\u00B7&nbsp; Hover column headers for full question text</p></div>';
   return html;
 }
 
-// ══════════════════════════════════════════════════════
-// ACTIONS
-// ══════════════════════════════════════════════════════
-function switchView(v) {
-  S.view = v;
-  document.getElementById('btnParticipant').className = v==='participant'?'on':'';
-  document.getElementById('btnFacilitator').className = v==='facilitator'?'on':'';
-  render();
-}
-function startVoting() {
-  const name = document.getElementById('nameInput').value.trim();
-  if (name.length < 2) return;
-  S.pName = name; S.pScores = {}; S.pStep = 'voting'; render();
-}
-function setScore(paramId, val) {
-  S.pScores[paramId] = val;
-  document.querySelectorAll('.sc').forEach(btn => {
-    const oc = btn.getAttribute('onclick')||'';
-    if (oc.includes(`'${paramId}'`)) {
-      const n = parseInt(oc.match(/,(\d)\)/)[1]);
-      btn.className = 'sc'+(n===val?' on':'');
-    }
+function renderSRecommendation(data){
+  const w=data.ranked[0],ru=data.ranked[1];
+  const gap=(data.res[w.id].pct-data.res[ru.id].pct).toFixed(1);
+  let html='<div class="r-banner"><p class="main">The <strong>'+w.name+'</strong> model is the ideal fit, satisfying <strong>'+data.res[w.id].pct+'%</strong> of requirements</p><p class="sub">Runner-up: '+ru.name+' at '+data.res[ru.id].pct+'% — a gap of '+gap+' percentage points</p></div>';
+  html+='<div class="w-row"><div class="w-card w-main"><p class="wlbl">Recommended</p><p class="wname">'+w.name+'</p><p class="wscore">'+data.res[w.id].pct+'% fit score</p></div><div class="w-card w-2nd"><p class="wlbl">Runner-up</p><p class="wname">'+ru.name+'</p><p class="wscore">'+data.res[ru.id].pct+'% fit score</p></div></div>';
+  html+='<div class="card"><p class="card-lbl">Overall model scores</p><div class="legend">'+data.ranked.map(m=>'<span class="leg"><span class="ldot" style="background:'+m.color+';"></span>'+m.shortName+'</span>').join('')+'</div><div style="position:relative;width:100%;height:240px;"><canvas id="sModelBar" role="img" aria-label="Overall sourcing model scores">Model scores.</canvas></div></div>';
+  html+='<div class="card"><p class="card-lbl">Category-level breakdown — all models</p><div class="tbl-scroll"><table class="stbl"><thead><tr><th class="nc">Category</th>'+SOURCING_MODELS.map(m=>'<th>'+m.shortName+'</th>').join('')+'</tr></thead><tbody>';
+  SF.forEach(cat=>{
+    html+='<tr><td class="nc">'+cat.name+'</td>';
+    SOURCING_MODELS.forEach(m=>{const pct=data.res[m.id].byCategory[cat.id].pct;const best=Math.max(...SOURCING_MODELS.map(mx=>data.res[mx.id].byCategory[cat.id].pct));html+='<td><span style="font-size:11px;font-weight:'+(pct===best?'600':'400')+';color:'+(pct===best?'#1b5e20':'#4a6741')+';">'+pct+'%</span></td>';});
+    html+='</tr>';
   });
-  const total = ALL_PARAMS.length;
-  const answered = Object.keys(S.pScores).filter(k=>S.pScores[k]!=null).length;
-  const pct = Math.round((answered/total)*100);
-  const fill = document.querySelector('.prog-fill');
-  const counter = document.querySelector('.prog-info span:last-child');
-  if (fill) fill.style.width = pct+'%';
-  if (counter) counter.textContent = `${answered} / ${total}`;
-  updateStickyBar(answered, total);
+  html+='</tbody></table></div><p class="hint">Bold green values indicate the best performing model per category</p></div>';
+  return html;
 }
-function updateStickyBar(answered, total) {
-  const bar = document.getElementById('sticky-bar');
-  if (!bar) return;
-  const remaining = total - answered;
-  bar.innerHTML = `<div class="sticky-inner">
-    <span class="unanswered">${remaining>0?`${remaining} question${remaining>1?'s':''} remaining`:'✓ All questions answered'}</span>
-    <button class="btn btn-g" onclick="submitVote()" ${remaining>0?'disabled':''}>Submit my responses</button>
-  </div>`;
-}
-async function submitVote() {
-  const total = ALL_PARAMS.length;
-  const answered = Object.keys(S.pScores).filter(k=>S.pScores[k]!=null).length;
-  if (answered < total) return;
 
-  // Disable button to prevent double submit
-  const btn = document.querySelector('.sticky-submit .btn-g');
-  if (btn) { btn.disabled = true; btn.textContent = 'Submitting...'; }
-
-  const { error } = await db.from('votes').insert({
-    session_name: S.session,
-    participant_name: S.pName,
-    scores: S.pScores
+function renderLocationFacilitator(){
+  const app=document.getElementById('app');
+  removeStickyBar();
+  const data=S.lVotes.length?calcLocation(S.lVotes):null;
+  let html='<div class="page"><div class="fac-top"><div><div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;"><span class="session-badge"><span class="live-dot"></span>'+S.session+'</span><span style="font-size:12px;color:#7a9a7a;">'+S.lVotes.length+' participant'+(S.lVotes.length!==1?'s':'')+' voted</span></div><div class="voter-chips">'+(S.lVotes.length?S.lVotes.map(v=>'<span class="voter-chip"><span class="vdot"></span>'+v.name+'</span>').join(''):'<span style="font-size:12px;color:#9ab89a;">No votes yet</span>')+'</div></div><button class="btn btn-del" onclick="resetLVotes()">Reset session</button></div>';
+  html+='<div class="tabs"><button class="tab'+(S.lFTab==='summary'?' on':'')+'" onclick="setTab(\'l\',\'summary\')">Votes Summary</button><button class="tab'+(S.lFTab==='recommendation'?' on':'')+'" onclick="setTab(\'l\',\'recommendation\')">Location Recommendation</button></div>';
+  if(S.lFTab==='summary'){html+=S.lVotes.length?renderLSummary(data):'<div class="card"><div class="empty"><div class="empty-icon">\u{1F4CA}</div><p>Results will appear once participants submit their responses.</p></div></div>';}
+  else{html+=data&&data.surviving&&data.surviving.length?renderLRecommendation(data):'<div class="card"><div class="empty"><div class="empty-icon">\u{1F4CA}</div><p>Results will appear once participants submit their responses.</p></div></div>';}
+  html+='</div>';
+  app.innerHTML=html;
+  requestAnimationFrame(()=>{
+    if(S.lFTab==='summary'&&data&&data.pCatAvgs&&data.pCatAvgs.length)drawGroupedBar('lGroupedBar',data.pCatAvgs,L_CAT_LABELS);
+    if(S.lFTab==='recommendation'&&data)drawLocBar(data);
   });
+}
 
-  if (error) {
-    alert('Something went wrong submitting your vote. Please try again.');
-    if (btn) { btn.disabled = false; btn.textContent = 'Submit my responses'; }
-    return;
+function renderLSummary(data){
+  let bannerText='';
+  if(data&&data.topCats){
+    if(data.topCats.length===LC.length)bannerText='All 4 categories are equally important to you, based on your inputs';
+    else if(data.topCats.length===1)bannerText='<strong>'+data.topCats[0].name+'</strong> is the highest priority consideration, based on your inputs';
+    else{const ns=data.topCats.map(c=>'<strong>'+c.name+'</strong>');const last=ns.pop();bannerText=ns.join(', ')+' and '+last+' are equally the highest priority considerations';}
   }
-
-  S.pStep = 'submitted';
-  render();
-}
-function voteAgain() {
-  S.pStep = 'name'; S.pName = ''; S.pScores = {}; render();
-}
-async function resetVotes() {
-  await db.from('votes').delete().eq('session_name', S.session);
-  S.votes = []; S.pStep = 'name'; S.pName = ''; S.pScores = {}; render();
-}
-function setTab(t) { S.fTab = t; render(); }
-function removeStickyBar() { const b=document.getElementById('sticky-bar'); if(b) b.remove(); }
-
-// ── POV CONFIG ACTIONS ────────────────────────────────
-function updatePov(paramId, modelId, value) {
-  S.pov[paramId][modelId] = parseInt(value);
-  // Re-style just the changed select without full re-render
-  const selects = document.querySelectorAll('.pov-select');
-  selects.forEach(sel => {
-    const oc = sel.getAttribute('onchange')||'';
-    if (oc.includes(`'${paramId}'`) && oc.includes(`'${modelId}'`)) {
-      const v = parseInt(sel.value);
-      const isChanged = v !== DEFAULT_POV[paramId][modelId];
-      sel.className = `pov-select v${v}${isChanged?' pov-changed':''}`;
-    }
+  let html=bannerText?'<div class="r-banner"><p class="main">'+bannerText+'</p></div>':'';
+  // Filters matrix
+  html+='<div class="card"><p class="card-lbl">Primary filters — which participant eliminated which country and why</p>';
+  html+='<div style="display:flex;gap:14px;flex-wrap:wrap;margin-bottom:12px;font-size:11px;color:#4a6741;">';
+  html+='<span><span class="etag etag-T" style="display:inline-flex;margin-right:4px;">T</span> Timezone</span>';
+  html+='<span><span class="etag etag-C" style="display:inline-flex;margin-right:4px;">C</span> Compliance</span>';
+  html+='<span><span class="etag etag-L" style="display:inline-flex;margin-right:4px;">L</span> Language</span>';
+  html+='<span><span class="ok-tag" style="margin-right:4px;">\u2713</span> Kept in</span></div>';
+  html+='<div class="tbl-scroll"><table class="fmatrix"><thead><tr><th class="nc">Participant</th>'+COUNTRIES.map(c=>'<th>'+c.name.replace(' ','<br>')+'</th>').join('')+'</tr></thead><tbody>';
+  S.lVotes.forEach((v,i)=>{
+    const filters=v.scores._filters||{};
+    const elim=getElim(filters);
+    html+='<tr><td class="nc"><span style="display:flex;align-items:center;gap:5px;"><span style="width:8px;height:8px;border-radius:2px;background:'+P_COLORS[i%P_COLORS.length]+';flex-shrink:0;"></span>'+v.name+'</span></td>';
+    COUNTRIES.forEach(c=>{
+      const reason=elim[c.id];
+      html+='<td>'+(reason?'<span class="etag etag-'+reason+'">'+reason+'</span>':'<span class="ok-tag">\u2713</span>')+'</td>';
+    });
+    html+='</tr>';
   });
+  html+='</tbody></table></div><p class="hint">Scroll horizontally to see all 12 countries</p></div>';
+  // Grouped bar
+  if(data&&data.pCatAvgs&&data.pCatAvgs.length){
+    html+='<div class="card"><p class="card-lbl">Priority by category — participant comparison</p><div class="legend">'+S.lVotes.map((v,i)=>'<span class="leg"><span class="ldot" style="background:'+P_COLORS[i%P_COLORS.length]+';"></span>'+v.name+'</span>').join('')+'</div><div style="position:relative;width:100%;height:260px;"><canvas id="lGroupedBar" role="img" aria-label="Category scores per participant">Category scores.</canvas></div></div>';
+  }
+  // Parameter table
+  if(data){
+    html+='<div class="card"><p class="card-lbl">Parameter scores by participant</p><div class="tbl-scroll"><table class="stbl"><thead><tr><th class="nc" rowspan="2">Participant</th>';
+    LC.forEach(cat=>{html+='<th class="cat-th" colspan="'+cat.params.length+'">'+cat.name+'</th>';});
+    html+='</tr><tr>';
+    LC.forEach(cat=>{cat.params.forEach(p=>{html+='<th title="'+p.q+'">'+p.name+'</th>';});});
+    html+='</tr></thead><tbody>';
+    S.lVotes.forEach((v,i)=>{
+      html+='<tr><td class="nc"><span style="display:flex;align-items:center;gap:5px;"><span style="width:8px;height:8px;border-radius:2px;background:'+P_COLORS[i%P_COLORS.length]+';flex-shrink:0;"></span>'+v.name+'</span></td>';
+      LC.forEach(cat=>{cat.params.forEach(p=>{html+='<td>'+bdg(v.scores[p.id]||'\u2014')+'</td>';});});
+      html+='</tr>';
+    });
+    if(S.lVotes.length>1){
+      html+='<tr style="background:#f8fbf8;"><td class="nc" style="font-weight:600;color:#2e5c2e;font-size:11px;">Average</td>';
+      LC.forEach(cat=>{cat.params.forEach(p=>{html+='<td><span style="font-size:10px;font-weight:600;color:#1b5e20;">'+(data.avg[p.id]!=null?data.avg[p.id].toFixed(1):'\u2014')+'</span></td>';});});
+      html+='</tr>';
+    }
+    html+='</tbody></table></div><p class="hint">Scroll horizontally to see all 8 parameters &nbsp;\u00B7&nbsp; Hover column headers for full question text</p></div>';
+  }
+  return html;
 }
 
-function resetPov() {
-  S.pov = buildDefaultPov();
+function renderLRecommendation(data){
+  const surviving=data.surviving;
+  const ranked=data.ranked;
+  if(!surviving.length)return'<div class="card"><div class="empty"><div class="empty-icon">\u26A0\uFE0F</div><p>All countries were eliminated by one or more participants\' primary filters. Review the Votes Summary tab for details.</p></div></div>';
+  const top=ranked.slice(0,3);
+  const labels=['Recommended','Runner-up','Third'];
+  const cls=['w-main','w-2nd','w-3rd'];
+  let html='<div class="r-banner"><p class="main">Based on your inputs, the top '+Math.min(3,top.length)+' recommended GBS location'+(top.length>1?'s are':' is')+' <strong>'+top.slice(0,2).map(c=>data.res[c.id].name).join(' and ')+(top.length>2?' and '+data.res[top[2].id].name:'')+'</strong></p><p class="sub">'+(surviving.length<COUNTRIES.length?(COUNTRIES.length-surviving.length)+' location'+(COUNTRIES.length-surviving.length>1?'s were':' was')+' eliminated by primary filters':'All 12 locations passed primary filters')+'</p></div>';
+  html+='<div class="w-row">'+top.map((c,i)=>'<div class="w-card '+cls[i]+'"><p class="wlbl">'+labels[i]+'</p><p class="wname">'+data.res[c.id].name+'</p><p class="wscore">'+data.res[c.id].pct+'% fit score</p></div>').join('')+'</div>';
+  html+='<div class="card"><p class="card-lbl">All surviving locations — ranked by fit score</p><div class="legend">'+ranked.map((_,i)=>'<span class="leg"><span class="ldot" style="background:'+P_COLORS[i%P_COLORS.length]+';"></span>'+data.res[ranked[i].id].name+'</span>').join('')+'</div><div style="position:relative;width:100%;height:260px;"><canvas id="lLocBar" role="img" aria-label="Location fit scores">Location fit scores.</canvas></div></div>';
+  html+='<div class="card"><p class="card-lbl">Category-level breakdown — surviving locations</p><div class="tbl-scroll"><table class="stbl"><thead><tr><th class="nc">Category</th>'+ranked.map(c=>'<th>'+data.res[c.id].name+'</th>').join('')+'</tr></thead><tbody>';
+  LC.forEach(cat=>{
+    html+='<tr><td class="nc">'+cat.name+'</td>';
+    ranked.forEach(c=>{const pct=data.res[c.id].byCategory[cat.id].pct;const best=Math.max(...ranked.map(cx=>data.res[cx.id].byCategory[cat.id].pct));html+='<td><span style="font-size:11px;font-weight:'+(pct===best?'600':'400')+';color:'+(pct===best?'#1b5e20':'#4a6741')+';">'+pct+'%</span></td>';});
+    html+='</tr>';
+  });
+  html+='</tbody></table></div><p class="hint">Bold green values indicate the best performing location per category</p></div>';
+  return html;
+}
+
+function renderConfigTab(){
+  const sCh=SA_PARAMS.some(p=>SOURCING_MODELS.some(m=>S.sPov[p.id][m.id]!==S_DEFAULT_POV[p.id][m.id]));
+  const lCh=COUNTRIES.some(c=>L_PARAMS.some(p=>S.lPov[c.id][p.id]!==L_DEFAULT_POV_COPY[c.id][p.id]));
+  let html='<div class="p class="page">';
+  // Sourcing PoV
+  html+='<div class="card"><p class="sec-hdr">Sourcing Model — Deloitte PoV Scores</p>';
+  if(sCh)html+='<div class="pov-notice">\u26A0 You have customised sourcing PoV scores active.</div>';
+  html+='<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;">';
+  html+='<span style="font-size:11px;color:#4a6741;font-weight:500;">Score guide:</span>';
+  [[1,'b1','Poor fit'],[2,'b2','Weak'],[3,'b3','Moderate'],[4,'b4','Strong'],[5,'b5','Ideal']].forEach(([n,cls,lbl])=>{html+='<span class="bdg '+cls+'" style="font-size:10px;">'+n+' — '+lbl+'</span>';});
+  html+='</div><div style="display:flex;gap:10px;margin-bottom:8px;"><button class="btn btn-out" style="font-size:11px;padding:7px 14px;" onclick="resetSPov()">Reset to defaults</button></div>';
+  html+='<div class="tbl-scroll"><table class="stbl"><thead><tr><th class="nc" style="min-width:160px;">Parameter</th>'+SOURCING_MODELS.map(m=>'<th style="min-width:70px;">'+m.shortName+'</th>').join('')+'</tr></thead><tbody>';
+  SF.forEach(cat=>{
+    html+='<tr class="csep"><th colspan="5">'+cat.name+'</th></tr>';
+    cat.params.forEach(p=>{
+      html+='<tr><td class="nc"><span style="font-weight:600;font-size:11px;">'+p.name+'</span><span class="pq-small">'+p.q.slice(0,65)+'...</span></td>';
+      SOURCING_MODELS.forEach(m=>{
+        const v=S.sPov[p.id][m.id];const ch=v!==S_DEFAULT_POV[p.id][m.id];
+        html+='<td style="text-align:center;padding:5px 4px;"><select class="pov-select v'+v+(ch?' pov-changed':'')+'" onchange="updateSPov(\''+p.id+'\',\''+m.id+'\',this.value)">'+[1,2,3,4,5].map(n=>'<option value="'+n+'"'+(v==n?' selected':'')+'>'+n+'</option>').join('')+'</select></td>';
+      });
+      html+='</tr>';
+    });
+  });
+  html+='</tbody></table></div></div>';
+  // Location PoV
+  html+='<div class="card"><p class="sec-hdr">Target Location — Deloitte PoV Scores</p>';
+  if(lCh)html+='<div class="pov-notice">\u26A0 You have customised location PoV scores active.</div>';
+  html+='<div style="margin-bottom:8px;"><button class="btn btn-out" style="font-size:11px;padding:7px 14px;" onclick="resetLPov()">Reset to defaults</button></div>';
+  html+='<div class="tbl-scroll"><table class="stbl"><thead><tr><th class="nc" style="min-width:160px;">Parameter</th>'+COUNTRIES.map(c=>'<th style="min-width:60px;">'+c.name.split(' ')[0]+'</th>').join('')+'</tr></thead><tbody>';
+  LC.forEach(cat=>{
+    html+='<tr class="csep"><th colspan="'+(COUNTRIES.length+1)+'">'+cat.name+'</th></tr>';
+    cat.params.forEach(p=>{
+      html+='<tr><td class="nc"><span style="font-weight:600;font-size:11px;">'+p.name+'</span></td>';
+      COUNTRIES.forEach(c=>{
+        const v=S.lPov[c.id][p.id];const ch=v!==L_DEFAULT_POV_COPY[c.id][p.id];
+        html+='<td style="text-align:center;padding:5px 2px;"><select class="pov-select v'+v+(ch?' pov-changed':'')+'" onchange="updateLPov(\''+c.id+'\',\''+p.id+'\',this.value)">'+[1,2,3,4,5].map(n=>'<option value="'+n+'"'+(v==n?' selected':'')+'>'+n+'</option>').join('')+'</select></td>';
+      });
+      html+='</tr>';
+    });
+  });
+  html+='</tbody></table></div></div>';
+  // Password
+  html+='</div>';
+  return html;
+}
+
+
+function switchView(v){
+  S.view=v;
+  document.getElementById('btnParticipant').className=v==='participant'?'on':'';
+  document.getElementById('btnFacilitator').className=v==='facilitator'?'on':'';
+  if(v==='facilitator'){loadVotesFromDB().then(()=>render());}
+  else{render();}
+}
+
+function switchModule(m){
+  S.module=m;
+  document.getElementById('modSourcing').className='mod-tab'+(m==='sourcing'?' on':'');
+  document.getElementById('modLocation').className='mod-tab'+(m==='location'?' on':'');
   render();
 }
 
-async function loadVotesFromDB() {
-  const { data, error } = await db
-    .from('votes')
-    .select('*')
-    .eq('session_name', S.session)
-    .order('created_at', { ascending: true });
-  if (!error && data) {
-    S.votes = data.map(row => ({ name: row.participant_name, scores: row.scores }));
+
+function startSVoting(){
+  const n=document.getElementById('sNameInput').value.trim();
+  if(n.length<2)return;
+  S.sPName=n;S.sPScores={};S.sPStep='voting';render();
+}
+
+function setSScore(pid,val){
+  S.sPScores[pid]=val;
+  document.querySelectorAll('.sc').forEach(btn=>{
+    const oc=btn.getAttribute('onclick')||'';
+    if(oc.includes("'"+pid+"'")){const n=parseInt(oc.match(/,(\d)\)/)[1]);btn.className='sc'+(n===val?' on':'');}
+  });
+  const total=SA_PARAMS.length,answered=Object.keys(S.sPScores).filter(k=>S.sPScores[k]!=null).length;
+  const fill=document.querySelector('.prog-fill'),counter=document.querySelector('.prog-info span:last-child');
+  if(fill)fill.style.width=Math.round((answered/total)*100)+'%';
+  if(counter)counter.textContent=answered+' / '+total;
+  updateSBar(answered,total);
+}
+
+function updateSBar(answered,total){
+  const bar=document.getElementById('sticky-bar');if(!bar)return;
+  const rem=total-answered;
+  bar.innerHTML='<div class="sticky-inner"><span class="unanswered">'+(rem>0?rem+' question'+(rem>1?'s':'')+' remaining':'\u2713 All questions answered')+'</span><button class="btn btn-g" onclick="submitSVote()"'+(rem>0?' disabled':'')+'>Submit my responses</button></div>';
+}
+
+async function submitSVote(){
+  const total=SA_PARAMS.length,answered=Object.keys(S.sPScores).filter(k=>S.sPScores[k]!=null).length;
+  if(answered<total)return;
+  const btn=document.querySelector('.sticky-submit .btn-g');
+  if(btn){btn.disabled=true;btn.textContent='Submitting...';}
+  const scores={...S.sPScores,_module:'sourcing'};
+  const{error}=await db.from('votes').insert({session_name:S.session,participant_name:S.sPName,scores});
+  if(error){alert('Something went wrong. Please try again.');if(btn){btn.disabled=false;btn.textContent='Submit my responses';}return;}
+  S.sPStep='submitted';render();
+}
+
+function sVoteAgain(){S.sPStep='name';S.sPName='';S.sPScores={};render();}
+
+async function resetSVotes(){
+  // Delete sourcing votes AND legacy votes without a module tag
+  await db.from('votes').delete().eq('session_name',S.session).neq('scores->>_module','location');
+  S.sVotes=[];S.sPStep='name';S.sPName='';S.sPScores={};render();
+}
+
+function startLFilters(){
+  const n=document.getElementById('lNameInput').value.trim();
+  if(n.length<2)return;
+  S.lPName=n;S.lFilters={};S.lPStep='filters';render();
+}
+
+function updateLF(key,val){
+  S.lFilters[key]=val;
+  if(key==='tzRegion'){
+    if(val==='global'||!val)S.lFilters.tzOverlap='';
+    const sel=document.getElementById('tzOverlap');
+    if(sel){sel.disabled=(val==='global'||!val);}
+  }
+  refreshFilterCounter();
+}
+
+function updateLFMulti(key,val,checked){
+  if(!S.lFilters[key])S.lFilters[key]=[];
+  if(checked){if(!S.lFilters[key].includes(val))S.lFilters[key].push(val);}
+  else{S.lFilters[key]=S.lFilters[key].filter(x=>x!==val);}
+  refreshFilterCounter();
+}
+
+function refreshFilterCounter(){
+  const surv=countSurviving();
+  const box=document.getElementById('cc-box');
+  if(box){
+    const cls=surv===0?'danger':surv<=3?'warn':'';
+    box.className='cc-box'+(cls?' '+cls:'');
+    box.innerHTML='<span class="cc-num">'+surv+'</span><span>of '+COUNTRIES.length+' countries remain based on your selections'+(surv===0?' — please adjust your filters to continue':'')+'</span>';
+  }
+  const btn=document.getElementById('lContinueBtn');
+  if(btn)btn.disabled=!filtersComplete()||surv===0;
+}
+
+function proceedToLVoting(){if(!filtersComplete()||countSurviving()===0)return;S.lPScores={};S.lPStep='voting';render();}
+
+function setLScore(pid,val){
+  S.lPScores[pid]=val;
+  document.querySelectorAll('.sc').forEach(btn=>{
+    const oc=btn.getAttribute('onclick')||'';
+    if(oc.includes("'"+pid+"'")){const n=parseInt(oc.match(/,(\d)\)/)[1]);btn.className='sc'+(n===val?' on':'');}
+  });
+  const total=L_PARAMS.length,answered=Object.keys(S.lPScores).filter(k=>S.lPScores[k]!=null).length;
+  const fill=document.querySelector('.prog-fill'),counter=document.querySelector('.prog-info span:last-child');
+  if(fill)fill.style.width=Math.round((answered/total)*100)+'%';
+  if(counter)counter.textContent=answered+' / '+total;
+  updateLBar(answered,total);
+}
+
+function updateLBar(answered,total){
+  const bar=document.getElementById('sticky-bar');if(!bar)return;
+  const rem=total-answered;
+  bar.innerHTML='<div class="sticky-inner"><span class="unanswered">'+(rem>0?rem+' question'+(rem>1?'s':'')+' remaining':'\u2713 All questions answered')+'</span><button class="btn btn-g" onclick="submitLVote()"'+(rem>0?' disabled':'')+'>Submit my responses</button></div>';
+}
+
+async function submitLVote(){
+  const total=L_PARAMS.length,answered=Object.keys(S.lPScores).filter(k=>S.lPScores[k]!=null).length;
+  if(answered<total)return;
+  const btn=document.querySelector('.sticky-submit .btn-g');
+  if(btn){btn.disabled=true;btn.textContent='Submitting...';}
+  const scores={...S.lPScores,_module:'location',_filters:{...S.lFilters}};
+  const{error}=await db.from('votes').insert({session_name:S.session,participant_name:S.lPName,scores});
+  if(error){alert('Something went wrong. Please try again.');if(btn){btn.disabled=false;btn.textContent='Submit my responses';}return;}
+  S.lPStep='submitted';render();
+}
+
+function lVoteAgain(){S.lPStep='name';S.lPName='';S.lFilters={};S.lPScores={};render();}
+
+async function resetLVotes(){
+  await db.from('votes').delete().eq('session_name',S.session).filter('scores->>_module','eq','location');
+  S.lVotes=[];S.lPStep='name';S.lPName='';S.lFilters={};S.lPScores={};render();
+}
+
+function setTab(mod,t){if(mod==='s')S.sFTab=t;else S.lFTab=t;render();}
+
+function updateSPov(pid,mid,val){S.sPov[pid][mid]=parseInt(val);const el=event.target;const ch=parseInt(val)!==S_DEFAULT_POV[pid][mid];el.className='pov-select v'+val+(ch?' pov-changed':'');}
+function updateLPov(cid,pid,val){S.lPov[cid][pid]=parseInt(val);const el=event.target;const ch=parseInt(val)!==L_DEFAULT_POV_COPY[cid][pid];el.className='pov-select v'+val+(ch?' pov-changed':'');}
+function resetSPov(){S.sPov=buildSPov();render();}
+function resetLPov(){S.lPov=buildLPov();render();}
+function removeStickyBar(){const b=document.getElementById('sticky-bar');if(b)b.remove();}
+
+async function loadVotesFromDB(){
+  const{data,error}=await db.from('votes').select('*').eq('session_name',S.session).order('created_at',{ascending:true});
+  if(!error&&data){
+    S.sVotes=data.filter(r=>r.scores&&(r.scores._module==='sourcing'||!r.scores._module)).map(r=>({name:r.participant_name,scores:r.scores}));
+    S.lVotes=data.filter(r=>r.scores&&r.scores._module==='location').map(r=>({name:r.participant_name,scores:r.scores}));
   }
 }
 
-function render() {
-  if (S.view === 'participant') {
-    renderParticipant();
+function render(){
+  if(S.view==='participant'){
+    S.module==='sourcing'?renderSourcingParticipant():renderLocationParticipant();
   } else {
-    loadVotesFromDB().then(() => renderFacilitator());
+    removeStickyBar();
+    if(S.sFTab==='config'||S.lFTab==='config'){
+      document.getElementById('app').innerHTML=renderConfigTab();
+      return;
+    }
+    S.module==='sourcing'?renderSourcingFacilitator():renderLocationFacilitator();
   }
 }
 
-// Hidden config access — Ctrl+Shift+P (facilitator only, invisible to clients)
-document.addEventListener('keydown', e => {
-  if (e.ctrlKey && e.shiftKey && e.key === 'P') {
+// Hidden config access
+document.addEventListener('keydown',e=>{
+  if(e.ctrlKey&&e.shiftKey&&e.key==='P'){
     e.preventDefault();
-    if (S.view === 'facilitator') {
-      S.fTab = S.fTab === 'config' ? 'summary' : 'config';
-      render();
-    }
+    if(S.view==='facilitator'){S.sFTab='config';S.lFTab='config';render();}
   }
 });
 
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded',()=>{
   render();
-
-  // Real-time subscription — facilitator screen updates instantly when anyone votes
-  db.channel('votes-channel')
-    .on('postgres_changes', { event: '*', schema: 'public', table: 'votes' }, () => {
-      if (S.view === 'facilitator') {
-        loadVotesFromDB().then(() => renderFacilitator());
-      }
-    })
-    .subscribe();
+  db.channel('votes-ch').on('postgres_changes',{event:'*',schema:'public',table:'votes'},()=>{
+    if(S.view==='facilitator')loadVotesFromDB().then(()=>render());
+  }).subscribe();
 });
 </script>
 </body>
